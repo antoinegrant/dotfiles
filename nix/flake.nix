@@ -42,7 +42,7 @@
     in
     {
       darwinConfigurations = {
-        "Admins-Mac-mini" = mkHost { hostname = "Admins-Mac-mini"; user = "antoinegrant"; };
+        "antoinegrant-mac-mini" = mkHost { hostname = "Admins-Mac-mini"; user = "antoinegrant"; };
 
         # Example: a work laptop layering a profile on top.
         # "antoinegrant-work" = mkHost {
