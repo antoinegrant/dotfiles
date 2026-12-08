@@ -1,0 +1,30 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    - cron: "17 14 * * 1" # Mondays, ~7am Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/determinate-nix-action@v3
+
+      # Bumps nixpkgs, nix-darwin, nix-homebrew and the Homebrew taps in one PR.
+      - uses: DeterminateSystems/update-flake-lock@v29
+        with:
+          path-to-flake-dir: nix
+          pr-title: "nix: update flake.lock"
+          pr-labels: dependencies
+          # PRs opened with the default GITHUB_TOKEN don't trigger other
+          # workflows, so CI wouldn't run on them. Add a fine-grained PAT
+          # (contents + pull-requests: write on this repo) as the
+          # FLAKE_UPDATE_TOKEN secret to get CI on these PRs.
+          token: ${{ secrets.FLAKE_UPDATE_TOKEN || github.token }}

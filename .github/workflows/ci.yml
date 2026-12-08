@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build every Mac (no activation)
+    runs-on: macos-latest # Apple Silicon, same platform as the real machines
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/determinate-nix-action@v3
+
+      # Builds checks.aarch64-darwin.<host> = the full system closure for
+      # every entry in darwinConfigurations. Nothing is activated.
+      - name: nix flake check
+        run: nix flake check ./nix --print-build-logs
+
+      # Renders every chezmoi template into a scratch $HOME, so template
+      # typos fail here and not on your laptop. Scripts don't run in --dry-run.
+      - name: chezmoi render
+        run: |
+          nix profile add nixpkgs#chezmoi
+          chezmoi init \
+            --source "$GITHUB_WORKSPACE" \
+            --promptString "Full name=CI" \
+            --promptString "Git email=ci@example.com" \
+            --promptString "nix-darwin host (must exist in nix/flake.nix)=antoine-mbp" \
+            --promptBool "Work machine=false"
+          chezmoi apply \
+            --source "$GITHUB_WORKSPACE" \
+            --destination "$RUNNER_TEMP/home" \
+            --dry-run --verbose

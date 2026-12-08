@@ -1,0 +1,9 @@
+# Repo files that are not dotfiles — never copy into $HOME
+README.md
+MANUAL.md
+bootstrap.sh
+justfile
+.github
+.github/**
+nix
+nix/**

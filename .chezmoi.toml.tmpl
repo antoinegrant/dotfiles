@@ -1,0 +1,18 @@
+{{- /* Asked once per machine on `chezmoi init`, then stored in ~/.config/chezmoi/chezmoi.toml */ -}}
+{{- $name := promptStringOnce . "name" "Full name" -}}
+{{- $email := promptStringOnce . "email" "Git email" -}}
+{{- $hostname := promptStringOnce . "hostname" "nix-darwin host (must exist in nix/flake.nix)" .chezmoi.hostname -}}
+{{- $work := promptBoolOnce . "work" "Work machine" false -}}
+
+[data]
+  name = {{ $name | quote }}
+  email = {{ $email | quote }}
+  hostname = {{ $hostname | quote }}
+  work = {{ $work }}
+
+[diff]
+  pager = "delta"
+
+[edit]
+  command = "code"
+  args = ["--wait"]

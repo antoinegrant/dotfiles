@@ -22,7 +22,7 @@ embeds a hash of every file in `nix/`, so `chezmoi apply` also runs
 ## New Mac
 
 ```sh
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/YOUR_GH_USER/dotfiles/main/bootstrap.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/antoinegrant/dotfiles/main/bootstrap.sh)"
 ```
 
 That installs the Xcode CLT and Determinate Nix. Then
