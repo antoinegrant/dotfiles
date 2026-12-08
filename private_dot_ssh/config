@@ -1,0 +1,6 @@
+# Use 1Password as the SSH agent (enable it in 1Password → Settings → Developer).
+Host *
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+
+# Machine-specific hosts live outside git
+Include ~/.ssh/config.local

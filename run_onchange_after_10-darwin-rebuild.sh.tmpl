@@ -1,0 +1,37 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# chezmoi re-runs this script whenever its rendered content changes. The
+# hashes below change whenever any file under nix/ changes, so
+# `chezmoi apply` (or `chezmoi update`) also rebuilds the system.
+#
+{{- range (glob (joinPath .chezmoi.sourceDir "nix/**/*.nix")) }}
+# {{ . | base }}: {{ include . | sha256sum }}
+{{- end }}
+{{- $lock := joinPath .chezmoi.sourceDir "nix/flake.lock" }}
+{{- if stat $lock }}
+# flake.lock: {{ include $lock | sha256sum }}
+{{- end }}
+
+set -euo pipefail
+
+FLAKE_DIR="{{ .chezmoi.sourceDir }}/nix"
+HOST="{{ .hostname }}"
+
+# Non-login shell: make sure nix is on PATH.
+if ! command -v nix >/dev/null 2>&1 && [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+  . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+
+# Create the lock file as *you*, not root, so it stays editable/committable.
+if [ ! -f "$FLAKE_DIR/flake.lock" ]; then
+  nix flake lock "$FLAKE_DIR"
+fi
+
+echo "▸ nix-darwin: switching to $FLAKE_DIR#$HOST (sudo / Touch ID)"
+if command -v darwin-rebuild >/dev/null 2>&1; then
+  sudo "$(command -v darwin-rebuild)" switch --flake "$FLAKE_DIR#$HOST"
+else
+  # First run: darwin-rebuild doesn't exist yet.
+  sudo "$(command -v nix)" run nix-darwin/master#darwin-rebuild -- switch --flake "$FLAKE_DIR#$HOST"
+fi
+{{ end -}}
