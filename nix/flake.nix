@@ -42,12 +42,12 @@
     in
     {
       darwinConfigurations = {
-        "antoine-mbp" = mkHost { hostname = "antoine-mbp"; user = "antoine"; };
+        "Admins-Mac-mini" = mkHost { hostname = "Admins-Mac-mini"; user = "antoinegrant"; };
 
         # Example: a work laptop layering a profile on top.
-        # "antoine-work" = mkHost {
-        #   hostname = "antoine-work";
-        #   user = "antoine";
+        # "antoinegrant-work" = mkHost {
+        #   hostname = "antoinegrant-work";
+        #   user = "antoinegrant";
         #   extraModules = [ ./profiles/work.nix ];
         # };
       };
