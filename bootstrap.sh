@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Fresh Mac → fully configured, in one command:
 #
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/YOUR_GH_USER/dotfiles/main/bootstrap.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/antoinegrant/dotfiles/main/bootstrap.sh)"
 #
 # Safe to re-run: every step checks whether it's already done.
 # Homebrew is NOT installed here: nix-homebrew installs it during the first
 # nix-darwin switch (and adopts an existing /opt/homebrew if there is one).
 set -euo pipefail
 
-REPO="${DOTFILES_REPO:-YOUR_GH_USER/dotfiles}"
+REPO="${DOTFILES_REPO:-antoinegrant/dotfiles}"
 
 step() { printf '\n\033[1;34m▸ %s\033[0m\n' "$*"; }
 
