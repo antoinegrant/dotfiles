@@ -1,0 +1,48 @@
+# Run from anywhere with the `dot` alias (see ~/.zshrc).
+
+flake := justfile_directory() / "nix"
+host  := `scutil --get LocalHostName`
+
+default:
+    @just --list
+
+# Apply dotfiles; also rebuilds the system if anything in nix/ changed
+switch:
+    chezmoi apply -v
+
+# Force a nix-darwin rebuild (no dotfile changes needed)
+rebuild:
+    sudo darwin-rebuild switch --flake {{flake}}#{{host}}
+
+# Build without activating — catch errors before switching
+check:
+    darwin-rebuild build --flake {{flake}}#{{host}}
+
+# Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), then rebuild
+update:
+    nix flake update --flake {{flake}}
+    sudo darwin-rebuild switch --flake {{flake}}#{{host}}
+
+# Upgrade installed casks to the versions in the pinned taps
+upgrade-casks:
+    brew upgrade --cask --greedy
+
+# Roll back to the previous system generation
+rollback:
+    sudo darwin-rebuild --rollback
+
+# List system generations
+generations:
+    sudo darwin-rebuild --list-generations
+
+# What chezmoi would change in $HOME
+diff:
+    chezmoi diff
+
+# Pull the repo and apply (use on your other Macs)
+pull:
+    chezmoi update -v
+
+# Delete old generations + store garbage
+gc:
+    sudo nix-collect-garbage --delete-older-than 14d

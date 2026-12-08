@@ -1,0 +1,41 @@
+# Managed by chezmoi — edit with: chezmoi edit ~/.zshrc
+# Nix tools are already on PATH via /etc/zshrc (nix-darwin programs.zsh).
+
+# Homebrew's shellenv is added to /etc/zshrc by nix-homebrew.
+
+export EDITOR="nvim"
+export VISUAL="code --wait"
+
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
+
+# Completion (compinit), autosuggestions and syntax highlighting are loaded
+# by /etc/zshrc (nix-darwin programs.zsh) — don't re-run compinit here.
+
+# Tool hooks
+eval "$(starship init zsh)"
+eval "$(zoxide init zsh)"
+eval "$(direnv hook zsh)"
+source <(fzf --zsh)
+
+# Aliases
+alias ls="eza --group-directories-first"
+alias ll="eza -la --git --group-directories-first"
+alias cat="bat --paging=never"
+alias g="git"
+
+# Dotfiles workflow: `dot switch`, `dot update`, `dot rollback`, ...
+alias dot="just --justfile ~/.local/share/chezmoi/justfile --working-directory ~/.local/share/chezmoi"
+alias cz="chezmoi"
+
+{{- if .work }}
+
+# ── work machine only ───────────────────────────────
+# export SOMETHING_WORK_SPECIFIC=...
+{{- end }}
+
+# Machine-local overrides that never go in git
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
