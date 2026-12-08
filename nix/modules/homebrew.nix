@@ -45,6 +45,7 @@
       "orbstack"
       "firefox"
       "claude"
+      "claude-code@latest"
     ];
 
     # Requires being signed into the App Store first. IDs: `mas search <name>`.
