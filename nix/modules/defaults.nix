@@ -99,14 +99,5 @@
 
     # Tap to click on the login screen too (per-host preference).
     sudo -u ${user} defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
-
-    # Accessibility zoom: Ctrl + scroll to zoom, follow keyboard focus.
-    # macOS only lets processes with Full Disk Access write this domain, so
-    # these are allowed to fail instead of breaking the whole switch. Give
-    # your terminal Full Disk Access (see MANUAL.md) and re-run `dot rebuild`.
-    if ! { sudo -u ${user} defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true \
-        && sudo -u ${user} defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool true; } 2>/dev/null; then
-      echo >&2 "warning: skipped Ctrl+scroll zoom settings: terminal needs Full Disk Access"
-    fi
   '';
 }

@@ -12,7 +12,6 @@
 - [ ] Turn on git commit signing (uncomment the block in `dot_gitconfig.tmpl`).
 - [ ] Privacy & Security permissions:
   - [ ] Accessibility: Raycast
-  - [ ] Full Disk Access: Ghostty, and Terminal if you bootstrapped from it. This is needed for the Ctrl+scroll zoom settings. Run `dot rebuild` afterwards.
   - [ ] Screen Recording: whatever asks first
 - [ ] Raycast: import settings, or set its hotkey to ⌘Space after turning off Spotlight's shortcut.
 - [ ] Log out and back in once, so the keyboard and trackpad settings apply.
