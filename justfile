@@ -8,7 +8,7 @@ default:
 
 # Apply dotfiles; also rebuilds the system if anything in nix/ changed
 switch:
-    chezmoi apply -v
+    chezmoi apply -v --no-pager
 
 # Force a nix-darwin rebuild (no dotfile changes needed)
 rebuild:
@@ -41,7 +41,7 @@ diff:
 
 # Pull the repo and apply (use on your other Macs)
 pull:
-    chezmoi update -v
+    chezmoi update -v --no-pager
 
 # Delete old generations + store garbage
 gc:
