@@ -30,13 +30,14 @@ jobs:
       - name: chezmoi render
         run: |
           nix profile add nixpkgs#chezmoi
-          chezmoi init \
+          mkdir -p "$RUNNER_TEMP/home"
+          chezmoi init --no-tty \
             --source "$GITHUB_WORKSPACE" \
             --promptString "Full name=CI" \
             --promptString "Git email=ci@example.com" \
-            --promptString "nix-darwin host (must exist in nix/flake.nix)=antoine-mbp" \
+            --promptString "nix-darwin host (must exist in nix/flake.nix)=Admins-Mac-mini" \
             --promptBool "Work machine=false"
-          chezmoi apply \
+          chezmoi apply --no-tty --no-pager \
             --source "$GITHUB_WORKSPACE" \
             --destination "$RUNNER_TEMP/home" \
             --dry-run --verbose
