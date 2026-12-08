@@ -13,6 +13,18 @@
 # [commit]
 # 	gpgsign = true
 
+# GitHub HTTPS auth through the gh CLI (run `gh auth login` once per Mac).
+# This replaces `gh auth setup-git`, which would write into this
+# chezmoi-managed file. The empty `helper =` clears inherited helpers
+# (e.g. osxkeychain) for these hosts. Absolute path so GUI apps without
+# the Nix PATH (VS Code, etc.) can find gh.
+[credential "https://github.com"]
+	helper =
+	helper = !/run/current-system/sw/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/run/current-system/sw/bin/gh auth git-credential
+
 [init]
 	defaultBranch = main
 [pull]
