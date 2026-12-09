@@ -7,3 +7,6 @@ justfile
 .github/**
 nix
 nix/**
+
+# nix build output symlink
+result

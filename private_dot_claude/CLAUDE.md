@@ -13,6 +13,8 @@ belong in that project's own CLAUDE.md, not here.
 - Don't edit chezmoi-managed files in ~ directly: edit the source in the repo,
   then `chezmoi apply`; or edit, then `chezmoi re-add`. `chezmoi managed`
   lists them. Machine-only settings go in ~/.zshrc.local / ~/.ssh/config.local.
+- All code projects live in ~/Development/Projects/<name>. Create, clone and
+  scaffold new projects there, never directly in ~ or elsewhere.
 - Secrets live in 1Password. Never commit them or print them in output.
 - Obsidian vault at ~/MemoryVault. Read ~/MemoryVault/Claude/knowledge/ for
   background when relevant; never edit it. Don't read or write anywhere else
