@@ -47,6 +47,10 @@ commit *message:
     git status --short
     if [ $# -gt 0 ]; then git commit -m "$*"; else git commit; fi
 
+# Push committed changes to GitHub
+push:
+    git push
+
 # Pull the repo and apply (use on your other Macs)
 pull:
     chezmoi update -v --no-pager
