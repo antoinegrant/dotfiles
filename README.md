@@ -11,7 +11,7 @@ One repo, one command, whole Mac.
 | Touch ID sudo, hostname, shell | nix-darwin | `nix/modules/system.nix` |
 | Firewall, lock screen, security updates | nix-darwin | `nix/modules/security.nix` |
 | Build checks, weekly lock bumps | GitHub Actions | `.github/workflows/` |
-| Dotfiles (`~/.zshrc`, `~/.config/*`, …) | chezmoi | repo root (`dot_*`) |
+| Dotfiles (`~/.zshrc`, `~/.config/*`, …) | chezmoi | repo root (`dot_*`, `private_dot_*`) |
 | Per-machine differences | chezmoi templates + prompts | `.chezmoi.toml.tmpl` |
 | Secrets | chezmoi + 1Password (`onepasswordRead`) or age | inside `*.tmpl` files |
 
@@ -40,14 +40,20 @@ Before the first run, add the machine to `darwinConfigurations` in
 ```sh
 dot              # list commands
 dot switch       # apply dotfiles (+ rebuild if nix/ changed)
+dot rebuild      # force a nix-darwin rebuild
 dot check        # build the system without activating
 dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, then rebuild
 dot upgrade-casks # upgrade installed apps to the pinned cask versions
 dot rollback     # previous system generation
+dot generations  # list system generations
+dot gc           # delete generations older than 14 days + store garbage
+dot diff         # uncommitted changes + what chezmoi would change in ~
+dot commit "msg" # stage everything and commit (no msg → $EDITOR)
+dot push         # push to GitHub
+dot repo         # open the repo on GitHub
 dot pull         # on another Mac: git pull + apply
 cz edit ~/.zshrc # edit a managed dotfile
 cz add ~/.config/foo/config   # start managing a new file
-cz cd            # jump into the repo to commit/push
 ```
 
 ## CI
