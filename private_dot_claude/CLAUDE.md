@@ -14,6 +14,10 @@ belong in that project's own CLAUDE.md, not here.
   then `chezmoi apply`; or edit, then `chezmoi re-add`. `chezmoi managed`
   lists them. Machine-only settings go in ~/.zshrc.local / ~/.ssh/config.local.
 - Secrets live in 1Password. Never commit them or print them in output.
+- Obsidian vault at ~/MemoryVault. Read ~/MemoryVault/Claude/knowledge/ for
+  background when relevant; never edit it. Don't read or write anywhere else
+  in the vault: it's my private notes. (Your memory folders are linked into
+  ~/MemoryVault/Claude/memory/ so I can review them; keep using them normally.)
 
 ## How to work
 - Before editing, read the project's CLAUDE.md, README and config files and
