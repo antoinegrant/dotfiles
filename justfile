@@ -51,6 +51,10 @@ commit *message:
 push:
     git push
 
+# Open the repo on GitHub in the browser
+repo:
+    gh repo view --web
+
 # Pull the repo and apply (use on your other Macs)
 pull:
     chezmoi update -v --no-pager
