@@ -49,6 +49,22 @@
         "type": "github"
       }
     },
+    "konieczkow-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795988320,
+        "narHash": "sha256-KvaZvUGGAkhkUIrg1e1n5GiatIQ9JBzHPPL3sG4QDJw=",
+        "owner": "konieczkow",
+        "repo": "homebrew-tap",
+        "rev": "380b04d39c079d9e55b24d1398954511af21e544",
+        "type": "github"
+      },
+      "original": {
+        "owner": "konieczkow",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -108,6 +124,7 @@
       "inputs": {
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "konieczkow-tap": "konieczkow-tap",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs"

@@ -20,6 +20,11 @@
       url = "github:homebrew/homebrew-cask";
       flake = false;
     };
+    # Third-party tap for GridSnap (github.com/konieczkow/gridsnap).
+    konieczkow-tap = {
+      url = "github:konieczkow/homebrew-tap";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, nix-darwin, nix-homebrew, ... }@inputs:

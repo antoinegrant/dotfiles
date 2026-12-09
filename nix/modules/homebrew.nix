@@ -14,6 +14,7 @@
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
       # Third-party tap? Add it as a `flake = false` input in flake.nix, then:
       # "owner/homebrew-tap" = inputs.owner-tap;
+      "konieczkow/homebrew-tap" = inputs.konieczkow-tap;
     };
   };
 
@@ -46,6 +47,7 @@
       "firefox"
       "claude"
       "claude-code@latest"
+      "konieczkow/tap/gridsnap"
     ];
 
     # Requires being signed into the App Store first. IDs: `mas search <name>`.
