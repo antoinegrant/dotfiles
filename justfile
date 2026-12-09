@@ -35,9 +35,17 @@ rollback:
 generations:
     sudo darwin-rebuild --list-generations
 
-# What chezmoi would change in $HOME
+# Uncommitted repo changes, then what chezmoi would change in $HOME
 diff:
+    git diff HEAD
     chezmoi diff
+
+# Stage all repo changes and commit: `dot commit "msg"`, or no msg for $EDITOR
+[positional-arguments]
+commit *message:
+    git add -A
+    git status --short
+    if [ $# -gt 0 ]; then git commit -m "$*"; else git commit; fi
 
 # Pull the repo and apply (use on your other Macs)
 pull:
