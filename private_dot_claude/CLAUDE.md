@@ -1,0 +1,58 @@
+# Global rules
+
+Applies to every project. Project-specific rules (stack, commands, style)
+belong in that project's own CLAUDE.md, not here.
+
+## This machine
+- macOS, Apple Silicon. System and tools are declared in nix-darwin; dotfiles
+  are managed by chezmoi. Repo: ~/.local/share/chezmoi (`dot` = its justfile).
+- Don't install tools imperatively (`brew install`, `npm -g`, `pip install`,
+  `nix profile add`). Use the project's own tooling (nix shell, devenv, uv,
+  lockfiles), or propose adding the tool to nix/modules/packages.nix (CLI)
+  or homebrew.nix (apps), then `dot switch`.
+- Don't edit chezmoi-managed files in ~ directly: edit the source in the repo,
+  then `chezmoi apply`; or edit, then `chezmoi re-add`. `chezmoi managed`
+  lists them. Machine-only settings go in ~/.zshrc.local / ~/.ssh/config.local.
+- Secrets live in 1Password. Never commit them or print them in output.
+
+## How to work
+- Before editing, read the project's CLAUDE.md, README and config files and
+  follow the conventions already in the codebase. Don't assume a stack.
+- Multi-file, risky or unclear tasks: explore, then propose a plan before editing.
+- Keep changes focused; don't refactor or reformat what I didn't ask about.
+- Verify your work with the project's own tests, build or linter, and report
+  real results. If you couldn't verify something, say so.
+- Ask before adding a dependency or making an irreversible change.
+
+## Git
+- Never commit or push unless I ask. Never force-push a shared branch.
+- Follow the repo's existing commit style; otherwise an imperative subject
+  (≤ 72 chars) and a body that explains why.
+
+## Communication
+- Be concise. Lead with the answer; recommend one option instead of listing many.
+
+## Self-improvement
+These rules are meant to evolve. Keep them accurate without being asked.
+
+**Corrections.** When I correct you (tell you to do something differently,
+undo your change, or repeat an instruction):
+1. First time: fix it, and save it as a feedback memory with the reason.
+2. If a memory shows I've corrected the same kind of thing before, or I
+   correct it again in this session, it's a pattern: promote it to a rule.
+   Write it into the right file, then tell me in one line what you added.
+   - True everywhere → this file. True for one project → that project's CLAUDE.md.
+   - After promoting it, delete or update the memory so the two don't drift.
+
+**System changes.** When something these rules describe changes (a tool is
+added or removed, the dotfiles layout or a workflow changes, or I state a new
+requirement), update the affected rule in the same task and say so.
+
+**Hygiene.** Keep this file under ~100 lines. When adding a rule, merge it with
+a similar one or delete a rule that is obsolete, rather than only appending.
+A rule must be specific and actionable, and include the why if it isn't obvious.
+Never weaken the Git or secrets rules on your own: propose that to me instead.
+
+**Editing this file.** It is managed by chezmoi. Edit the source at
+~/.local/share/chezmoi/private_dot_claude/CLAUDE.md, then run `chezmoi apply
+~/.claude/CLAUDE.md`. Don't commit: I review changes with `dot diff` / git.
