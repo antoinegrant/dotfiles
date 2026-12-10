@@ -37,5 +37,5 @@ step "Done"
 cat <<'EOF'
 Open a new terminal. Then work through MANUAL.md for the parts macOS
 won't let a script do (App Store sign-in, privacy permissions, 1Password).
-Day to day:  dot switch | dot update | dot rollback
+Day to day:  dot apply | dot update | dot rollback
 EOF

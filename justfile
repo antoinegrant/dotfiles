@@ -7,7 +7,7 @@ default:
     @just --list
 
 # Apply dotfiles; also rebuilds the system if anything in nix/ changed
-switch:
+apply:
     chezmoi apply -v --no-pager
 
 # Force a nix-darwin rebuild (no dotfile changes needed)
