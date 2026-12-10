@@ -9,7 +9,7 @@ belong in that project's own CLAUDE.md, not here.
 - Don't install tools imperatively (`brew install`, `npm -g`, `pip install`,
   `nix profile add`). Use the project's own tooling (nix shell, devenv, uv,
   lockfiles), or propose adding the tool to nix/modules/packages.nix (CLI)
-  or homebrew.nix (apps), then `dot switch`.
+  or homebrew.nix (apps), then `dot apply`.
 - Don't edit chezmoi-managed files in ~ directly: edit the source in the repo,
   then `chezmoi apply`; or edit, then `chezmoi re-add`. `chezmoi managed`
   lists them. Machine-only settings go in ~/.zshrc.local / ~/.ssh/config.local.

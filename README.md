@@ -39,7 +39,7 @@ Before the first run, add the machine to `darwinConfigurations` in
 
 ```sh
 dot              # list commands
-dot switch       # apply dotfiles (+ rebuild if nix/ changed)
+dot apply        # apply dotfiles (+ rebuild if nix/ changed)
 dot rebuild      # force a nix-darwin rebuild
 dot check        # build the system without activating
 dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, then rebuild
@@ -58,7 +58,7 @@ cz add ~/.config/foo/config   # start managing a new file
 
 ## CI
 
-- **`ci.yml`** runs on every push and PR. On an Apple Silicon runner it runs `nix flake check`, which builds every Mac's full system without activating it. It also renders all chezmoi templates into a scratch home folder. If it's green, `dot switch` should work.
+- **`ci.yml`** runs on every push and PR. On an Apple Silicon runner it runs `nix flake check`, which builds every Mac's full system without activating it. It also renders all chezmoi templates into a scratch home folder. If it's green, `dot apply` should work.
 - **`update-flake-lock.yml`** opens a PR every Monday that bumps `flake.lock`. Merge it when CI passes, then run `dot pull` on each Mac.
   - PRs opened with the default token don't trigger CI. Add a fine-grained PAT as the `FLAKE_UPDATE_TOKEN` repo secret (contents + pull-requests: write) so they do.
 
@@ -67,7 +67,7 @@ cz add ~/.config/foo/config   # start managing a new file
 - **Flakes only see files git tracks.** If you create a new `.nix` file, `git add` it, or the rebuild will say it doesn't exist.
 - **Commit `nix/flake.lock`.** It pins nixpkgs and the Homebrew taps, so every Mac builds the same thing.
 - **Taps are immutable** (`mutableTaps = false`). `brew tap foo/bar` won't work. Add the tap as a `flake = false` input in `flake.nix`, then list it in `nix-homebrew.taps`.
-- **Casks clash with apps you installed by hand.** If a cask fails with "already an App at…", delete the existing app from /Applications and switch again.
+- **Casks clash with apps you installed by hand.** If a cask fails with "already an App at…", delete the existing app from /Applications and run `dot apply` again.
 - **`cleanup = "none"` to start.** Once the cask list in `homebrew.nix` matches what you want, flip it to `"check"`, which fails the switch if anything undeclared is installed, or to `"zap"`, which uninstalls anything undeclared.
 - **Some settings need a logout.** Most defaults apply right away through `activateSettings`. A few (keyboard remaps, some trackpad settings) only take effect after you log out and back in.
 - **`~/.zshrc.local` and `~/.ssh/config.local`** are for machine-only bits that stay out of git.
