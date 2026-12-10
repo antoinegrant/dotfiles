@@ -1,6 +1,6 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 14
-theme = dark:Catppuccin Mocha,light:Catppuccin Latte
+theme = Catppuccin Mocha
 window-padding-x = 8
 window-padding-y = 6
 macos-option-as-alt = true
