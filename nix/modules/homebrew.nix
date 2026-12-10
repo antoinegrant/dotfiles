@@ -48,6 +48,7 @@
       "claude"
       "claude-code@latest"
       "konieczkow/tap/gridsnap"
+      "logi-options+"
     ];
 
     # Requires being signed into the App Store first. IDs: `mas search <name>`.
