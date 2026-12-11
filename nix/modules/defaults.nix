@@ -54,12 +54,15 @@
       AppleMeasurementUnits = "Centimeters";
       AppleMetricUnits = 1;
       AppleTemperatureUnit = "Celsius";
+      AppleICUForce24HourTime = true; # 24-hour time everywhere
     };
 
     trackpad = {
       Clicking = true; # tap to click
       TrackpadThreeFingerDrag = true;
     };
+
+    menuExtraClock.Show24Hour = true; # 24-hour menu bar clock
 
     screencapture = {
       location = "~/Pictures/Screenshots";
