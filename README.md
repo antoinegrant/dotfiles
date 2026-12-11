@@ -42,8 +42,8 @@ dot              # list commands
 dot apply        # apply dotfiles (+ rebuild if nix/ changed)
 dot rebuild      # force a nix-darwin rebuild
 dot check        # build the system without activating
-dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, then rebuild
-dot upgrade-casks # upgrade installed apps to the pinned cask versions
+dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, rebuild, upgrade casks
+dot upgrade-casks # also upgrade self-updating apps (skipped by update)
 dot rollback     # previous system generation
 dot generations  # list system generations
 dot gc           # delete generations older than 14 days + store garbage
