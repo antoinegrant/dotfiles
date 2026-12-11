@@ -1,17 +1,19 @@
 [user]
 	name = {{ .name }}
 	email = {{ .email }}
-	# Commit signing through the 1Password SSH agent. Paste your public key
-	# here (or pull it with: {{ "{{" }} onepasswordRead "op://Private/GitHub SSH/public key" {{ "}}" }}),
-	# then uncomment the [gpg] / [commit] sections below.
-	# signingkey = ssh-ed25519 AAAA...
+	# Commit signing through the 1Password SSH agent ("GitHub SSH" in the
+	# Private vault). Public key, so it's safe to commit; also registered on
+	# GitHub as a signing key so commits show as Verified.
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILZnUIJAtUXjnFlSaubCrgjl+JCS4sBNGhYZn27MBQUW
 
-# [gpg]
-# 	format = ssh
-# [gpg "ssh"]
-# 	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
-# [commit]
-# 	gpgsign = true
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+	# Lets `git log --show-signature` verify locally.
+	allowedSignersFile = ~/.ssh/allowed_signers
+[commit]
+	gpgsign = true
 
 # GitHub HTTPS auth through the gh CLI (run `gh auth login` once per Mac).
 # This replaces `gh auth setup-git`, which would write into this
