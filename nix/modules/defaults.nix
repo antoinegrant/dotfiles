@@ -10,10 +10,16 @@
       mru-spaces = false; # don't reorder Spaces by recent use
       minimize-to-application = true;
       persistent-apps = [
+        "/System/Applications/Mail.app"
+        "/System/Applications/Calendar.app"
+        "/System/Applications/Messages.app"
+        "/Applications/Safari.app"
         "/Applications/Ghostty.app"
         "/Applications/Visual Studio Code.app"
-        "/Applications/Firefox.app"
         "/Applications/Obsidian.app"
+        "/Applications/Claude.app"
+        "/Applications/Claude Duet.app" # manual install, no cask
+        "/System/Applications/System Settings.app"
       ];
       wvous-br-corner = 1; # hot corner off
     };
