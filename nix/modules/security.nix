@@ -36,6 +36,10 @@
     };
   };
 
+  # Touch ID for sudo (writes /etc/pam.d/sudo_local, which survives macOS
+  # updates). Password still works as a fallback.
+  security.pam.services.sudo_local.touchIdAuth = true;
+
   # FileVault can't be enabled declaratively (needs interactive recovery-key
   # handling): see MANUAL.md.
 }
