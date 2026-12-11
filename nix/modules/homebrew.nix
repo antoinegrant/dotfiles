@@ -27,7 +27,7 @@
 
     onActivation = {
       autoUpdate = false; # taps are pinned; nothing to update here
-      upgrade = false;
+      upgrade = true; # upgrade installed casks to the pinned versions; taps only move on `dot update`
       # "none"  → ignore anything installed that isn't listed (start here)
       # "check" → fail the switch if something unlisted is installed
       # "zap"   → uninstall anything unlisted, including its app data

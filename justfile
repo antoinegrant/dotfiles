@@ -18,12 +18,12 @@ rebuild:
 check:
     darwin-rebuild build --flake {{flake}}#{{host}}
 
-# Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), then rebuild
+# Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), then rebuild and upgrade casks
 update:
     nix flake update --flake {{flake}}
     sudo darwin-rebuild switch --flake {{flake}}#{{host}}
 
-# Upgrade installed casks to the versions in the pinned taps
+# Also upgrade self-updating casks (skipped by the rebuild) to the pinned versions
 upgrade-casks:
     brew upgrade --cask --greedy
 
