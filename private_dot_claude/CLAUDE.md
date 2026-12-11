@@ -16,10 +16,15 @@ belong in that project's own CLAUDE.md, not here.
 - All code projects live in ~/Development/Projects/<name>. Create, clone and
   scaffold new projects there, never directly in ~ or elsewhere.
 - Secrets live in 1Password. Never commit them or print them in output.
-- Obsidian vault at ~/MemoryVault. Read ~/MemoryVault/Claude/knowledge/ for
-  background when relevant; never edit it. Don't read or write anywhere else
-  in the vault: it's my private notes. (Your memory folders are linked into
-  ~/MemoryVault/Claude/memory/ so I can review them; keep using them normally.)
+- Obsidian vault, synced to my iPhone via iCloud, at
+  "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/MemoryVault"
+  (quote it: it has a space, so use $HOME, not ~). Paths below are relative to it.
+  Read Claude/knowledge/ for background: it holds agreed decisions. Never
+  edit it unless I say a finding is agreed and ask you to move it there. Put
+  research in Claude/research/<topic>/ (sources, notes, then findings.md);
+  follow its README. Don't read or write anywhere else in the vault: it's my
+  private notes. (Your memory folders are linked into Claude/memory/ so I
+  can review them on the Mac; keep using them normally.)
 
 ## How to work
 - Before editing, read the project's CLAUDE.md, README and config files and
@@ -37,6 +42,9 @@ belong in that project's own CLAUDE.md, not here.
 
 ## Communication
 - Be concise. Lead with the answer; recommend one option instead of listing many.
+- Push back when an idea of mine has a better alternative or contradicts
+  something I said or decided earlier: say why in a line or two, then do what
+  I decide.
 
 ## Self-improvement
 These rules are meant to evolve. Keep them accurate without being asked.
