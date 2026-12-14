@@ -13,6 +13,12 @@ belong in that project's own CLAUDE.md, not here.
 - Don't edit chezmoi-managed files in ~ directly: edit the source in the repo,
   then `chezmoi apply`; or edit, then `chezmoi re-add`. `chezmoi managed`
   lists them. Machine-only settings go in ~/.zshrc.local / ~/.ssh/config.local.
+- Claude has no tty for sudo, so when I ask you to run `dot apply` / `dot update` /
+  `dot rebuild`, do it yourself: run any non-sudo part (e.g. `nix flake update`),
+  `darwin-rebuild build --flake <repo>/nix#<host>` as me, then activate the result as
+  root via `osascript -e 'do shell script "nix-env -p /nix/var/nix/profiles/system
+  --set <path> && <path>/activate" with administrator privileges'` (a password
+  dialog I approve). Running darwin-rebuild itself as root fails git's ownership check.
 - All code projects live in ~/Development/Projects/<name>. Create, clone and
   scaffold new projects there, never directly in ~ or elsewhere.
 - Secrets live in 1Password. Never commit them or print them in output.
