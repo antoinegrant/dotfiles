@@ -13,6 +13,8 @@ belong in that project's own CLAUDE.md, not here.
 - Don't edit chezmoi-managed files in ~ directly: edit the source in the repo,
   then `chezmoi apply`; or edit, then `chezmoi re-add`. `chezmoi managed`
   lists them. Machine-only settings go in ~/.zshrc.local / ~/.ssh/config.local.
+  Global Claude skills go in private_dot_claude/skills/<name>/SKILL.md;
+  leave ~/.claude/skills/synced alone (claude.ai syncs it).
 - Claude has no tty for sudo, so when I ask you to run `dot apply` / `dot update` /
   `dot rebuild`, do it yourself: run any non-sudo part (e.g. `nix flake update`),
   `darwin-rebuild build --flake <repo>/nix#<host>` as me, then activate the result as
