@@ -47,7 +47,7 @@
     in
     {
       darwinConfigurations = {
-        "antoinegrant-mac-mini" = mkHost { hostname = "antoinegrant-mac-mini"; user = "antoinegrant"; };
+        "antoinegrant-mac-mini" = mkHost { hostname = "antoinegrant-mac-mini"; user = "dev-factory"; };
 
         # Placeholder for MacBook Pro
         # "antoinegrant-macbook-pro" = mkHost {

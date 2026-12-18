@@ -1,6 +1,7 @@
 # Manual steps (macOS won't let a script do these)
 
 ## Before bootstrap
+- [ ] In Setup Assistant, create the only account: an admin with **account name `dev-factory`** (it must match `user` in `nix/flake.nix`; nix-darwin manages that user's defaults and Homebrew). Don't add other users.
 - [ ] Sign in to your Apple Account. The App Store sign-in is needed if `masApps` isn't empty.
 - [ ] Software Update to current macOS.
 - [ ] Turn FileVault on (System Settings → Privacy & Security).
