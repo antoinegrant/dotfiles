@@ -36,8 +36,14 @@ Pick the mode from the arguments:
 ## `/research <subject>` — new topic
 1. Check `topics/` and `avoid.md` for an existing topic or rejected option on the same subject;
    if one exists, show it and ask whether to continue it, supersede it, or start fresh.
-2. Ask the user (one round, offer sensible defaults): the question being decided,
-   must-haves / constraints, and the criteria with weights. Ask for candidate options they already have in mind.
+2. **Interview the user before researching**, in as many rounds as it takes (offer sensible
+   defaults). Cover: the question being decided; how they'll actually use the result (concrete
+   tasks); budget and how they pay today; what they'd build or change; what they'd miss from
+   their current solution; time they'll invest; must-haves; criteria with weights; candidates
+   they have in mind. When an answer is vague ("I like X's extensibility"), ask what it means
+   concretely before scoring. Record the answers in Context & constraints.
+   Whenever the user later states a new preference, ask follow-up questions and re-score;
+   don't jump to recording a decision.
 3. Create `topics/YYYY-MM-<slug>/README.md` from `$HUB/templates/topic.md`; fill frontmatter
    (`status: exploring`, `created`), Question, Context & constraints, Criteria.
 4. Research: find the realistic candidates (include the user's, add any widely used one they missed,
