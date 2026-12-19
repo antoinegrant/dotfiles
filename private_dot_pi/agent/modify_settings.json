@@ -11,7 +11,11 @@
 {{- end -}}
 
 {{- /* Pi packages: npm:<name>@<version>, git:<host>/<repo>@<ref>, or a local path. */ -}}
-{{- $settings = setValueAtPath "packages" (list) $settings -}}
+{{- $packages := list
+      "git:github.com/antoinegrant/pi-plan-and-permissions@86ed3e864af4fd04863783ceade3845c4a9e47e2"
+-}}
+{{- /* ^ fork with six permission fixes, branch fix/permission-bypasses; see research topic 2026-12-pi-permission-extension */ -}}
+{{- $settings = setValueAtPath "packages" $packages $settings -}}
 
 {{- /* Pi comes from nixpkgs: stop `pi update` from installing Pi over it with npm. */ -}}
 {{- $settings = setValueAtPath "selfUpdateCommand" (list "sh" "-c" "echo 'Pi is managed by Nix: run dot update' >&2; exit 1") $settings -}}
