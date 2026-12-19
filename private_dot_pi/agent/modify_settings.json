@@ -12,7 +12,7 @@
 
 {{- /* Pi packages: npm:<name>@<version>, git:<host>/<repo>@<ref>, or a local path. */ -}}
 {{- $packages := list
-      "git:github.com/antoinegrant/pi-plan-and-permissions@86ed3e864af4fd04863783ceade3845c4a9e47e2"
+      "git:github.com/antoinegrant/pi-plan-and-permissions@6ad04d6481c236dedb8fc95d7fa6f8f763f01e16"
 -}}
 {{- /* ^ fork with six permission fixes, branch fix/permission-bypasses; see research topic 2026-12-pi-permission-extension */ -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
