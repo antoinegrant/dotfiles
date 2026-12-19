@@ -1,0 +1,19 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Pi writes this file itself (model choice, changelog markers, `pi install`),
+  so chezmoi owns only the keys set below and keeps everything else.
+  Add packages here, not with `pi install`: `chezmoi apply` resets `packages`.
+  See ~/Development/research/topics/2026-12-npm-package-management/.
+*/ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $settings = .chezmoi.stdin | fromJson -}}
+{{- end -}}
+
+{{- /* Pi packages: npm:<name>@<version>, git:<host>/<repo>@<ref>, or a local path. */ -}}
+{{- $settings = setValueAtPath "packages" (list) $settings -}}
+
+{{- /* Pi comes from nixpkgs: stop `pi update` from installing Pi over it with npm. */ -}}
+{{- $settings = setValueAtPath "selfUpdateCommand" (list "sh" "-c" "echo 'Pi is managed by Nix: run dot update' >&2; exit 1") $settings -}}
+
+{{- $settings | toPrettyJson "  " }}

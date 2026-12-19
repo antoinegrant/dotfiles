@@ -29,6 +29,9 @@
     nodejs_22
     python3
     uv
+
+    # coding agents (Pi's extensions are declared in ~/.pi/agent/settings.json via chezmoi)
+    pi-coding-agent
   ];
 
   fonts.packages = with pkgs; [
