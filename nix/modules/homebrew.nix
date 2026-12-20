@@ -28,10 +28,13 @@
     onActivation = {
       autoUpdate = false; # taps are pinned; nothing to update here
       upgrade = true; # upgrade installed casks to the pinned versions; taps only move on `dot update`
-      # "none"  → ignore anything installed that isn't listed (start here)
-      # "check" → fail the switch if something unlisted is installed
-      # "zap"   → uninstall anything unlisted, including its app data
-      cleanup = "none";
+      # "none"      → ignore anything installed that isn't listed
+      # "check"     → fail the switch if something unlisted is installed (current)
+      # "uninstall" → uninstall anything unlisted, keep its app data
+      # "zap"       → uninstall anything unlisted, including its app data
+      # With "check", fix a failure by adding the app here or running
+      # `brew uninstall --cask <name>`.
+      cleanup = "check";
     };
 
     brews = [ ];
@@ -43,7 +46,6 @@
       "visual-studio-code"
       "raycast"
       "obsidian"
-      "orbstack"
       "firefox"
       "claude"
       "claude-code@latest"
