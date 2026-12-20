@@ -1,7 +1,8 @@
 # Global rules
 
-Applies to every project. Project-specific rules (stack, commands, style)
-belong in that project's own CLAUDE.md, not here.
+Applies to every project, in Claude Code (~/.claude/CLAUDE.md) and Pi (~/.pi/agent/AGENTS.md,
+a symlink to the same file). Project-specific rules (stack, commands, style) belong in that
+project's own CLAUDE.md or AGENTS.md, not here.
 
 ## This machine
 - macOS, Apple Silicon. System and tools are declared in nix-darwin; dotfiles
@@ -13,9 +14,9 @@ belong in that project's own CLAUDE.md, not here.
 - Don't edit chezmoi-managed files in ~ directly: edit the source in the repo,
   then `chezmoi apply`; or edit, then `chezmoi re-add`. `chezmoi managed`
   lists them. Machine-only settings go in ~/.zshrc.local / ~/.ssh/config.local.
-  Global Claude skills go in private_dot_claude/skills/<name>/SKILL.md;
+  Global skills (Claude Code and Pi both load them) go in private_dot_claude/skills/<name>/SKILL.md;
   leave ~/.claude/skills/synced alone (claude.ai syncs it).
-- Claude has no tty for sudo, so when I ask you to run `dot apply` / `dot update` /
+- The agent has no tty for sudo, so when I ask you to run `dot apply` / `dot update` /
   `dot rebuild`, do it yourself: run any non-sudo part (e.g. `nix flake update`),
   `darwin-rebuild build --flake <repo>/nix#<host>` as me, then activate the result as
   root via `osascript -e 'do shell script "nix-env -p /nix/var/nix/profiles/system

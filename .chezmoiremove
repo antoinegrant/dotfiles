@@ -1,0 +1,2 @@
+# Files chezmoi deletes from ~ on apply (no longer managed)
+.config/1Password/ssh/agent.toml

@@ -15,8 +15,8 @@ One repo, one command, whole Mac.
 | Your own Pi extensions, skills, prompts, themes | chezmoi → `~/.pi/agent/` | `private_dot_pi/agent/` (see [Pi tools](#pi-tools)) |
 | Third-party Pi packages | chezmoi modify template | `private_dot_pi/agent/modify_settings.json` |
 | Per-machine differences | chezmoi templates + prompts | `.chezmoi.toml.tmpl` |
-| Secrets | chezmoi + 1Password (`onepasswordRead`) or age | inside `*.tmpl` files (see [Credentials](#credentials)) |
-| 1Password SSH agent vaults | chezmoi | `dot_config/1Password/ssh/agent.toml` |
+| Secrets | 1Password `op://` references, never values | see [Credentials](#credentials) |
+| Global agent rules (Claude Code + Pi) | chezmoi | `private_dot_claude/CLAUDE.md`, linked to `~/.pi/agent/AGENTS.md` |
 
 chezmoi is the entry point. `run_onchange_after_10-darwin-rebuild.sh.tmpl`
 embeds a hash of every file in `nix/`, so `chezmoi apply` also runs
@@ -120,10 +120,14 @@ Personal is only for things that aren't about development.
 - **Pi's Anthropic key** is read from
   `op://Development/Anthropic API Key/credential`. The reference is set in
   `private_dot_pi/agent/modify_private_auth.json`.
-- **SSH keys** reach the 1Password SSH agent only from vaults listed in
-  `dot_config/1Password/ssh/agent.toml` (Personal and Development). After you
-  move an SSH key, quit 1Password fully (⌘Q), reopen it, and approve the key
-  again. Until then, signing fails with "agent refused operation".
+- **If Pi says "No API key found"**, 1Password was locked when Pi started: Pi
+  waits only 10 seconds for `op read`, then gives up for the whole session.
+  Unlock 1Password and restart Pi.
+- **GitHub SSH key** (push and commit signing) is a file,
+  `~/.ssh/id_ed25519_github`, copied from 1Password's "GitHub SSH" item (kept as
+  the backup). Its passphrase is in the macOS Keychain, the macOS ssh-agent
+  serves it, and `~/.zshrc` reloads it at login, so there are no 1Password
+  prompts. Setup on a new Mac is in `MANUAL.md`.
 
 ## Git email
 
@@ -160,4 +164,5 @@ All commits use the GitHub noreply address,
 - **Casks clash with apps you installed by hand.** If a cask fails with "already an App at…", delete the existing app from /Applications and run `dot apply` again.
 - **Homebrew `cleanup = "check"`.** The switch fails if a cask or formula is installed but not listed in `homebrew.nix`. Add it to the list, or remove it with `brew uninstall --cask <name>`. Anything you `brew install` by hand trips this on the next `dot apply`.
 - **Some settings need a logout.** Most defaults apply right away through `activateSettings`. A few (keyboard remaps, some trackpad settings) only take effect after you log out and back in.
+- **Signing right after a restart.** The signing key loads when a terminal opens. Committing from VS Code or another app before opening any terminal fails once; open a terminal and retry.
 - **`~/.zshrc.local` and `~/.ssh/config.local`** are for machine-only bits that stay out of git.
