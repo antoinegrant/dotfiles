@@ -38,6 +38,9 @@ through `MANUAL.md`.
 Before the first run, add the machine to `darwinConfigurations` in
 `nix/flake.nix`. The hostname you give chezmoi has to match that entry.
 
+For the git email, press Enter to keep the default,
+`antoinegrant@users.noreply.github.com`. See [Git email](#git-email).
+
 ## Day to day
 
 ```sh
@@ -119,6 +122,27 @@ Personal is only for things that aren't about development.
   `dot_config/1Password/ssh/agent.toml` (Personal and Development). After you
   move an SSH key, quit 1Password fully (⌘Q), reopen it, and approve the key
   again. Until then, signing fails with "agent refused operation".
+
+## Git email
+
+All commits use the GitHub noreply address,
+`antoinegrant@users.noreply.github.com`. Never use a personal or work email.
+
+- **Why:** commit emails are public in `git log`. GitHub is set to hide your
+  email and to block pushes that expose it (github.com/settings/emails), so a
+  commit with a real email gets rejected on push.
+- **Where it's set:** the `email` value in `~/.config/chezmoi/chezmoi.toml`.
+  chezmoi uses it for `~/.gitconfig` and `~/.ssh/allowed_signers`. The
+  `allowed_signers` copy has to match, or `git log --show-signature` can't
+  verify your commits. To change it, edit that file, run `chezmoi init`, then
+  `chezmoi apply ~/.gitconfig ~/.ssh/allowed_signers`.
+- **If a push is rejected for exposing an email:** fix the email as above,
+  then rewrite the commits that have it.
+  `git rebase <base> --exec 'git commit --amend --no-edit --reset-author -S'`
+  does that for a short branch.
+- **History was rewritten once (December 2026)** to remove old gmail and work
+  addresses. Any clone made before that needs
+  `git fetch && git reset --hard origin/main`.
 
 ## CI
 
