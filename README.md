@@ -12,6 +12,8 @@ One repo, one command, whole Mac.
 | Firewall, lock screen, security updates | nix-darwin | `nix/modules/security.nix` |
 | Build checks, weekly lock bumps | GitHub Actions | `.github/workflows/` |
 | Dotfiles (`~/.zshrc`, `~/.config/*`, …) | chezmoi | repo root (`dot_*`, `private_dot_*`) |
+| Your own Pi extensions, skills, prompts, themes | chezmoi → `~/.pi/agent/` | `private_dot_pi/agent/` (see [Pi tools](#pi-tools)) |
+| Third-party Pi packages | chezmoi modify template | `private_dot_pi/agent/modify_settings.json` |
 | Per-machine differences | chezmoi templates + prompts | `.chezmoi.toml.tmpl` |
 | Secrets | chezmoi + 1Password (`onepasswordRead`) or age | inside `*.tmpl` files |
 
@@ -56,6 +58,44 @@ cz edit ~/.zshrc # edit a managed dotfile
 cz add ~/.config/foo/config   # start managing a new file
 ```
 
+## Pi tools
+
+Your own Pi extensions, skills, prompt templates and themes live in this
+repo. `dot apply` copies them to `~/.pi/agent/`, where Pi finds them
+without any install step. There's no build: Pi loads `.ts` files directly.
+
+| What | Put it in the repo at | Pi loads it from |
+|---|---|---|
+| Extension (one file) | `private_dot_pi/agent/extensions/<name>.ts` | `~/.pi/agent/extensions/` |
+| Extension (several files) | `private_dot_pi/agent/extensions/<name>/index.ts` | same |
+| Skill | `private_dot_pi/agent/skills/<name>/SKILL.md` | `~/.pi/agent/skills/` |
+| Prompt template | `private_dot_pi/agent/prompts/<name>.md` | `~/.pi/agent/prompts/` |
+| Theme | `private_dot_pi/agent/themes/<name>.json` | `~/.pi/agent/themes/` |
+
+**Workflow:**
+
+1. Edit in the repo, not in `~/.pi/agent/`. `chezmoi apply` overwrites the copies in `~`.
+2. Try a new extension straight from the repo before applying it:
+   `pi -e ~/.local/share/chezmoi/private_dot_pi/agent/extensions/<name>.ts`.
+   Once it's applied, skip `-e`, or Pi loads it twice.
+3. `dot apply`, then `/reload` in Pi (or restart it).
+4. `dot commit "msg"` and `dot push`. Other Macs get it with `dot pull`.
+
+**Rules that keep this simple:**
+
+- **Only import what Pi provides:** `@earendil-works/pi-coding-agent`,
+  `@earendil-works/pi-ai`, `@earendil-works/pi-tui`, `typebox`, and Node
+  built-ins. Another npm package would need a `node_modules` folder, which
+  doesn't belong in this repo. If a tool outgrows that, or needs its own
+  tests and CI, move it to its own repo and list it as a package.
+- **Deleting a tool from the repo doesn't delete it from `~`.** chezmoi
+  leaves files it no longer manages. Add the target path (for example
+  `.pi/agent/extensions/<name>.ts`) to `.chezmoiremove` so every Mac
+  removes it on the next apply.
+- **Third-party Pi packages** go in the `$packages` list in
+  `private_dot_pi/agent/modify_settings.json`, pinned to a version or
+  commit. Don't use `pi install`: `chezmoi apply` resets `packages`.
+
 ## CI
 
 - **`ci.yml`** runs on every push and PR. On an Apple Silicon runner it runs `nix flake check`, which builds every Mac's full system without activating it. It also renders all chezmoi templates into a scratch home folder. If it's green, `dot apply` should work.
@@ -68,6 +108,6 @@ cz add ~/.config/foo/config   # start managing a new file
 - **Commit `nix/flake.lock`.** It pins nixpkgs and the Homebrew taps, so every Mac builds the same thing.
 - **Taps are immutable** (`mutableTaps = false`). `brew tap foo/bar` won't work. Add the tap as a `flake = false` input in `flake.nix`, then list it in `nix-homebrew.taps`.
 - **Casks clash with apps you installed by hand.** If a cask fails with "already an App at…", delete the existing app from /Applications and run `dot apply` again.
-- **`cleanup = "none"` to start.** Once the cask list in `homebrew.nix` matches what you want, flip it to `"check"`, which fails the switch if anything undeclared is installed, or to `"zap"`, which uninstalls anything undeclared.
+- **Homebrew `cleanup = "check"`.** The switch fails if a cask or formula is installed but not listed in `homebrew.nix`. Add it to the list, or remove it with `brew uninstall --cask <name>`. Anything you `brew install` by hand trips this on the next `dot apply`.
 - **Some settings need a logout.** Most defaults apply right away through `activateSettings`. A few (keyboard remaps, some trackpad settings) only take effect after you log out and back in.
 - **`~/.zshrc.local` and `~/.ssh/config.local`** are for machine-only bits that stay out of git.
