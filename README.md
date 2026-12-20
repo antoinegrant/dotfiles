@@ -15,7 +15,8 @@ One repo, one command, whole Mac.
 | Your own Pi extensions, skills, prompts, themes | chezmoi → `~/.pi/agent/` | `private_dot_pi/agent/` (see [Pi tools](#pi-tools)) |
 | Third-party Pi packages | chezmoi modify template | `private_dot_pi/agent/modify_settings.json` |
 | Per-machine differences | chezmoi templates + prompts | `.chezmoi.toml.tmpl` |
-| Secrets | chezmoi + 1Password (`onepasswordRead`) or age | inside `*.tmpl` files |
+| Secrets | chezmoi + 1Password (`onepasswordRead`) or age | inside `*.tmpl` files (see [Credentials](#credentials)) |
+| 1Password SSH agent vaults | chezmoi | `dot_config/1Password/ssh/agent.toml` |
 
 chezmoi is the entry point. `run_onchange_after_10-darwin-rebuild.sh.tmpl`
 embeds a hash of every file in `nix/`, so `chezmoi apply` also runs
@@ -95,6 +96,29 @@ without any install step. There's no build: Pi loads `.ts` files directly.
 - **Third-party Pi packages** go in the `$packages` list in
   `private_dot_pi/agent/modify_settings.json`, pinned to a version or
   commit. Don't use `pi install`: `chezmoi apply` resets `packages`.
+
+## Credentials
+
+Dev credentials live in the **Development** 1Password vault. That covers API keys,
+tokens, SSH keys, service logins, and anything else a tool or project uses.
+Personal is only for things that aren't about development.
+
+- **Use references, not values.** Point at `op://Development/<item>/<field>`
+  with `op read`, `op run`, `op inject`, or `onepasswordRead` in a template.
+  Never commit a secret value.
+- **New items:** `op item create ... --vault Development`.
+- **Moving an item between vaults breaks references.** The item gets a new ID,
+  and any `op://<OldVault>/...` path stops working. Before you move one, search
+  this repo, `~/.config`, `~/.ssh` and `~/Development` for references, then
+  update them after the move. Fix the source here, not the file in `~`, or the
+  next `dot apply` puts the old path back.
+- **Pi's Anthropic key** is read from
+  `op://Development/Anthropic API Key/credential`. The reference is set in
+  `private_dot_pi/agent/modify_private_auth.json`.
+- **SSH keys** reach the 1Password SSH agent only from vaults listed in
+  `dot_config/1Password/ssh/agent.toml` (Personal and Development). After you
+  move an SSH key, quit 1Password fully (⌘Q), reopen it, and approve the key
+  again. Until then, signing fails with "agent refused operation".
 
 ## CI
 

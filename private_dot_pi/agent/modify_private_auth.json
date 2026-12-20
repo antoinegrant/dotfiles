@@ -9,6 +9,6 @@
 {{-   $auth = .chezmoi.stdin | fromJson -}}
 {{- end -}}
 
-{{- $auth = setValueAtPath "anthropic" (dict "type" "api_key" "key" "!op read 'op://Personal/Anthropic API Key/credential'") $auth -}}
+{{- $auth = setValueAtPath "anthropic" (dict "type" "api_key" "key" "!op read 'op://Development/Anthropic API Key/credential'") $auth -}}
 
 {{- $auth | toPrettyJson "  " }}
