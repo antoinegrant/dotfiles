@@ -48,7 +48,7 @@ dot              # list commands
 dot apply        # apply dotfiles (+ rebuild if nix/ changed)
 dot rebuild      # force a nix-darwin rebuild
 dot check        # build the system without activating
-dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, rebuild, upgrade casks
+dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, rebuild, upgrade casks, update Pi packages
 dot upgrade-casks # also upgrade self-updating apps (skipped by update)
 dot rollback     # previous system generation
 dot generations  # list system generations
@@ -97,8 +97,10 @@ without any install step. There's no build: Pi loads `.ts` files directly.
   `.pi/agent/extensions/<name>.ts`) to `.chezmoiremove` so every Mac
   removes it on the next apply.
 - **Third-party Pi packages** go in the `$packages` list in
-  `private_dot_pi/agent/modify_settings.json`, pinned to a version or
-  commit. Don't use `pi install`: `chezmoi apply` resets `packages`.
+  `private_dot_pi/agent/modify_settings.json` as `npm:<name>`, without a
+  version, so `dot update` updates them (`pi update --extensions`). Add
+  `@<version>` only to hold one back. Don't use `pi install`:
+  `chezmoi apply` resets `packages`.
 
 ## Credentials
 

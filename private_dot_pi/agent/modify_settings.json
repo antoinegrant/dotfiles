@@ -10,7 +10,8 @@
 {{-   $settings = .chezmoi.stdin | fromJson -}}
 {{- end -}}
 
-{{- /* Pi packages: npm:<name>@<version>, git:<host>/<repo>@<ref>, or a local path. */ -}}
+{{- /* Pi packages: npm:<name> (unversioned: `dot update` updates it), git:<host>/<repo>, or a local path. */ -}}
+{{- /* Add @<version> or @<ref> only to hold a package back. Review a package's source before adding it. */ -}}
 {{- /* Third-party only: your own extensions and skills live in this repo under private_dot_pi/agent/. */ -}}
 {{- $packages := list -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}

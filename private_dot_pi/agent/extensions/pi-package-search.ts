@@ -7,7 +7,7 @@
  *
  * Adapted from pi-package-search 0.1.1 by Dan Dewhurst (MIT,
  * https://github.com/forjd/pi-package-search). Its install_pi_package tool is left
- * out on purpose: packages are pinned in the chezmoi settings template
+ * out on purpose: packages are declared in the chezmoi settings template
  * (private_dot_pi/agent/modify_settings.json), never installed with `pi install`.
  */
 import { defineTool, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -102,7 +102,7 @@ function formatResults(result: SearchResult): string {
 		const lines = [
 			`${i + 1}. ${p.name}@${p.version}${p.date ? ` (published ${p.date.slice(0, 10)})` : ""}`,
 			`   ${p.description}`,
-			`   Pinned source for the chezmoi settings template: npm:${p.name}@${p.version}`,
+			`   Source for the chezmoi settings template: npm:${p.name}`,
 			`   npm: ${p.npmUrl}`,
 		];
 		if (p.homepageUrl) lines.push(`   homepage: ${p.homepageUrl}`);
@@ -120,7 +120,7 @@ const searchPiPackagesTool = defineTool({
 	promptSnippet: "Search the pi.dev package catalog (npm packages tagged pi-package) by keywords.",
 	promptGuidelines: [
 		"Use search_pi_packages when the user wants to find Pi extensions, skills, prompts, themes or other Pi packages; try one or two broader or narrower queries if the first is weak.",
-		"Never install Pi packages with `pi install`; a chosen package is pinned as npm:<name>@<version> in ~/.local/share/chezmoi/private_dot_pi/agent/modify_settings.json after its source is reviewed.",
+		"Never install Pi packages with `pi install`; a chosen package is added as npm:<name> to the $packages list in ~/.local/share/chezmoi/private_dot_pi/agent/modify_settings.json after its source is reviewed, and `dot update` keeps it updated.",
 	],
 	parameters: Type.Object({
 		query: Type.String({ description: "Search keywords, for example: web search, git, session." }),

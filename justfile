@@ -18,10 +18,11 @@ rebuild:
 check:
     darwin-rebuild build --flake {{flake}}#{{host}}
 
-# Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), then rebuild and upgrade casks
+# Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), rebuild and upgrade casks, then update Pi packages
 update:
     nix flake update --flake {{flake}}
     sudo darwin-rebuild switch --flake {{flake}}#{{host}}
+    pi update --extensions
 
 # Also upgrade self-updating casks (skipped by the rebuild) to the pinned versions
 upgrade-casks:
