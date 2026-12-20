@@ -11,10 +11,8 @@
 {{- end -}}
 
 {{- /* Pi packages: npm:<name>@<version>, git:<host>/<repo>@<ref>, or a local path. */ -}}
-{{- $packages := list
-      "git:github.com/antoinegrant/pi-plan-and-permissions@6ad04d6481c236dedb8fc95d7fa6f8f763f01e16"
--}}
-{{- /* ^ fork with six permission fixes, branch fix/permission-bypasses; see research topic 2026-12-pi-permission-extension */ -}}
+{{- /* Third-party only: your own extensions and skills live in this repo under private_dot_pi/agent/. */ -}}
+{{- $packages := list -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
 
 {{- /* Pi comes from nixpkgs: stop `pi update` from installing Pi over it with npm. */ -}}
