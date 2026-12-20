@@ -49,12 +49,11 @@
       darwinConfigurations = {
         "antoinegrant-mac-mini" = mkHost { hostname = "antoinegrant-mac-mini"; user = "antoinegrant"; };
 
-        # Placeholder for MacBook Pro
-        # "antoinegrant-macbook-pro" = mkHost {
-        #   hostname = "antoinegrant-macbook-pro";
-        #   user = "antoinegrant";
-        #   extraModules = [ ./profiles/work.nix ];
-        # };
+        "antoinegrant-macbook-air" = mkHost {
+          hostname = "antoinegrant-macbook-air";
+          user = "antoinegrant";
+          extraModules = [ ./profiles/macbook-air.nix ];
+        };
       };
 
       # `nix flake check` (and CI) builds every host's system closure.
