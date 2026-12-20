@@ -15,6 +15,8 @@
 {{- $packages := list -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
 
+{{- /* No `skills` list needed: Pi already discovers every skill under ~/.claude/skills/ (ours from private_dot_claude/skills/, plus claude.ai's synced/). */ -}}
+
 {{- /* Pi comes from nixpkgs: stop `pi update` from installing Pi over it with npm. */ -}}
 {{- $settings = setValueAtPath "selfUpdateCommand" (list "sh" "-c" "echo 'Pi is managed by Nix: run dot update' >&2; exit 1") $settings -}}
 
