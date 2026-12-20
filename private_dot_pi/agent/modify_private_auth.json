@@ -1,0 +1,14 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Pi stores logins here (`/login`), so chezmoi sets only the keys below and keeps the rest.
+  The Anthropic key is a command: Pi runs it at first use and keeps the key in memory only,
+  so the key itself is never written to disk. Needs 1Password's CLI integration turned on.
+*/ -}}
+{{- $auth := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $auth = .chezmoi.stdin | fromJson -}}
+{{- end -}}
+
+{{- $auth = setValueAtPath "anthropic" (dict "type" "api_key" "key" "!op read 'op://Personal/Anthropic API Key/credential'") $auth -}}
+
+{{- $auth | toPrettyJson "  " }}
