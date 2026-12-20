@@ -1,6 +1,12 @@
-# Use 1Password as the SSH agent (enable it in 1Password → Settings → Developer).
+# GitHub key lives in ~/.ssh (copied from 1Password's "GitHub SSH" item, which stays as the
+# backup). Its passphrase is in the macOS Keychain, so there are no 1Password prompts.
 Host *
-  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+  AddKeysToAgent yes
+  UseKeychain yes
+
+Host github.com
+  IdentityFile ~/.ssh/id_ed25519_github
+  IdentitiesOnly yes
 
 # Machine-specific hosts live outside git
 Include ~/.ssh/config.local

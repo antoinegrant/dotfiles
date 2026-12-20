@@ -1,15 +1,14 @@
 [user]
 	name = {{ .name }}
 	email = {{ .email }}
-	# Commit signing through the 1Password SSH agent ("GitHub SSH" in the
-	# Development vault). Public key, so it's safe to commit; also registered on
-	# GitHub as a signing key so commits show as Verified.
+	# Commit signing with ~/.ssh/id_ed25519_github through the macOS ssh-agent (key copied
+	# from 1Password's "GitHub SSH" item). Public key, so it's safe to commit; also
+	# registered on GitHub as a signing key so commits show as Verified.
 	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILZnUIJAtUXjnFlSaubCrgjl+JCS4sBNGhYZn27MBQUW
 
 [gpg]
 	format = ssh
 [gpg "ssh"]
-	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
 	# Lets `git log --show-signature` verify locally.
 	allowedSignersFile = ~/.ssh/allowed_signers
 [commit]

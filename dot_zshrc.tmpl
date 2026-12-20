@@ -15,6 +15,9 @@ setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
 # Completion (compinit), autosuggestions and syntax highlighting are loaded
 # by /etc/zshrc (nix-darwin programs.zsh) — don't re-run compinit here.
 
+# Load SSH keys whose passphrases are in the macOS Keychain (GitHub key, for push and commit signing)
+/usr/bin/ssh-add --apple-load-keychain -q 2>/dev/null
+
 # Tool hooks
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
