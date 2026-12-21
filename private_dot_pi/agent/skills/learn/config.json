@@ -1,0 +1,8 @@
+{
+  "configRepo": "~/.local/share/chezmoi",
+  "baseBranch": "main",
+  "worktree": "~/.pi/learn-worktree",
+  "stateFile": "~/.pi/learn-state.json",
+  "firstRunDays": 14,
+  "maxPerSource": 8
+}

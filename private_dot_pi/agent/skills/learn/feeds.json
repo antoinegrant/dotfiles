@@ -1,0 +1,14 @@
+{
+  "sources": [
+    { "name": "Simon Willison (agentic engineering)", "type": "feed", "url": "https://simonwillison.net/tags/agentic-engineering.atom" },
+    { "name": "Claude blog", "type": "feed", "url": "https://claude.com/resources/articles/rss.xml" },
+    { "name": "Addy Osmani (Elevate)", "type": "feed", "url": "https://addyo.substack.com/feed" },
+    { "name": "Hamel Husain", "type": "feed", "url": "https://hamel.dev/index.xml" },
+    { "name": "Latent Space", "type": "feed", "url": "https://www.latent.space/feed" },
+    { "name": "Hugging Face blog", "type": "feed", "url": "https://huggingface.co/blog/feed.xml" },
+    { "name": "Armin Ronacher", "type": "feed", "url": "https://lucumr.pocoo.org/feed.atom" },
+    { "name": "Martin Fowler", "type": "feed", "url": "https://martinfowler.com/feed.atom" },
+    { "name": "Anthropic Engineering", "type": "page", "url": "https://www.anthropic.com/engineering", "linkPattern": "^/research/(?!team/)[a-z0-9-]+$" },
+    { "name": "Claude Code changelog", "type": "changelog", "url": "https://code.claude.com/docs/en/changelog.md" }
+  ]
+}
