@@ -13,8 +13,6 @@
   `op read "op://Development/GitHub SSH/private key?ssh-format=openssh" > ~/.ssh/id_ed25519_github && chmod 600 ~/.ssh/id_ed25519_github`,
   then `ssh-keygen -p -f ~/.ssh/id_ed25519_github` (set a passphrase) and `/usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github`.
 - [ ] Privacy & Security permissions:
-  - [ ] Accessibility: Raycast
   - [ ] Screen Recording: whatever asks first
-- [ ] Raycast: import settings, or set its hotkey to ⌘Space after turning off Spotlight's shortcut.
 - [ ] Log out and back in once, so the keyboard and trackpad settings apply.
 - [ ] Sign in to VS Code Settings Sync (it handles extensions and settings).

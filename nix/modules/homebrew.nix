@@ -44,7 +44,6 @@
       "1password-cli"
       "ghostty"
       "visual-studio-code"
-      "raycast"
       "obsidian"
       "firefox"
       "claude"
