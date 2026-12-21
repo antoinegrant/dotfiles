@@ -10,14 +10,15 @@
 {{-   $settings = .chezmoi.stdin | fromJson -}}
 {{- end -}}
 
-{{- /* Pi packages: npm:<name> (unversioned: `dot update` updates it), git:<host>/<repo>, or a local path. */ -}}
-{{- /* Add @<version> or @<ref> only to hold a package back. Review a package's source before adding it. */ -}}
+{{- /* Pi packages: always pinned to a reviewed version, npm:<name>@<x.y.z> (or git:<host>/<repo>@<commit>). */ -}}
+{{- /* Packages run with full user permissions, so review every new package and every version bump with the */ -}}
+{{- /* pi-package-review skill first. `dot pi-outdated` lists pins with a newer version on npm. */ -}}
 {{- /* Third-party only: your own extensions and skills live in this repo under private_dot_pi/agent/. */ -}}
 {{- $packages := list -}}
 {{- /* Grey next-prompt suggestion after each reply; Tab takes it. Reviewed 0.1.6 (104 lines), see research/topics/2026-12-pi-prompt-suggestions. */ -}}
-{{- $packages = append $packages "npm:pi-next-prompt" -}}
+{{- $packages = append $packages "npm:pi-next-prompt@0.1.6" -}}
 {{- /* ask_user tool with multi-select and search, plus an ask-user skill; complements the local questionnaire.ts. Reviewed 0.17.2 (~3.9k lines): no network calls, runs no commands, reads only its settings in ~/.pi/agent and PI_ASK_USER_* env. */ -}}
-{{- $packages = append $packages "npm:pi-ask-user" -}}
+{{- $packages = append $packages "npm:pi-ask-user@0.17.2" -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
 
 {{- /* Pi doesn't look in ~/.claude/skills/ by default (docs/skills.md lists ~/.pi/agent/skills and ~/.agents/skills), */ -}}

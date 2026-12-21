@@ -18,11 +18,27 @@ rebuild:
 check:
     darwin-rebuild build --flake {{flake}}#{{host}}
 
-# Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), rebuild and upgrade casks, then update Pi packages
+# Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), rebuild and upgrade casks, then reconcile Pi packages
+# (pins never move here: run `dot pi-outdated` and review bumps with the pi-package-review skill)
 update:
     nix flake update --flake {{flake}}
     sudo darwin-rebuild switch --flake {{flake}}#{{host}}
     pi update --extensions
+    @just pi-outdated
+
+# List pinned Pi packages that have a newer version on npm (bumps need a pi-package-review first)
+pi-outdated:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    found=0
+    for spec in $(node -p 'require(process.env.HOME + "/.pi/agent/settings.json").packages.filter(p => p.startsWith("npm:")).join("\n")'); do
+      pkg=${spec#npm:}
+      [[ "${pkg:1}" != *@* ]] && { echo "unpinned: $pkg"; found=1; continue; }  # ${pkg:1}: skip a scope's leading @
+      name=${pkg%@*}; pinned=${pkg##*@}
+      latest=$(npm view "$name" version 2>/dev/null || echo "?")
+      [ "$latest" != "$pinned" ] && { echo "$name: pinned $pinned, latest $latest"; found=1; }
+    done
+    [ "$found" = 0 ] && echo "Pi packages: all pins are the latest version" || true
 
 # Also upgrade self-updating casks (skipped by the rebuild) to the pinned versions
 upgrade-casks:
