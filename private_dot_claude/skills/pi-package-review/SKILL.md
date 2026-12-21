@@ -24,6 +24,24 @@ npm pack <name>@<version> --silent && mkdir new && tar xzf *.tgz -C new --strip-
 curl -s https://api.npmjs.org/downloads/point/last-month/<name>
 ```
 
+**Repo check:** confirm the published code is the code in the repo. Find the commit:
+`npm view <name>@<version> gitHead` (set when published from a git checkout), else a
+`v<version>` or `<name>@<version>` tag (`git ls-remote --tags <repo>`). Then compare every
+file in the tarball with the repo at that commit, in the package's folder
+(`npm view <name> repository.directory` for monorepos):
+
+```sh
+git clone --quiet --filter=blob:none <repo> repo && git -C repo checkout --quiet <commit-or-tag>
+P=repo/<repository.directory or .>
+(cd new && find . -type f ! -name package.json) | while read -r f; do
+  cmp -s "new/$f" "$P/$f" || echo "DIFFERS or missing in repo: $f"
+done
+```
+
+`package.json` is skipped because npm rewrites it on publish; compare its `scripts`,
+`dependencies` and `pi` fields by hand. Built output (`dist/`) won't be in the repo: then
+review the tarball itself and note that the build couldn't be checked against source.
+
 **Update review:** also unpack the currently pinned version into `old/` and review
 `diff -ru old new` instead of the whole package, plus a full pass on any new file.
 
@@ -50,7 +68,8 @@ Check each item and note the file:line for anything found.
 8. **Skills and prompts:** read every bundled `SKILL.md`, prompt template and tool description
    for prompt injection: instructions to run commands, fetch URLs, hide actions, disable
    checks, or ignore the user's rules.
-9. **Trust signals:** license, repo exists and matches the tarball, maintainer history and
+9. **Trust signals:** license, repo check result (matches / differs / no commit or tag
+   found), maintainer history and
    recent ownership changes, release cadence, monthly downloads. These are weak signals, so
    they never replace items 1–8.
 
