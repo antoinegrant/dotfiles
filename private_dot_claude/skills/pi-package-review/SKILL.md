@@ -1,6 +1,6 @@
 ---
 name: pi-package-review
-description: Security review of a third-party Pi package (npm extension, skill, theme) before adding it or moving its pinned version. Use when choosing a package from search_pi_packages, before adding npm:<name>@<version> to modify_settings.json, when `dot pi-outdated` lists a newer version, or when asked to audit or update a Pi package.
+description: Security review of a third-party Pi package (npm extension, skill, theme) before adding it or moving its pinned version. Use when choosing a package from search_pi_packages, before adding npm:NAME@VERSION to modify_settings.json, when `dot pi-outdated` lists a newer version, or when asked to audit or update a Pi package.
 ---
 
 # Pi package review
