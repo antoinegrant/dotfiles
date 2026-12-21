@@ -26,7 +26,7 @@
 
     finder = {
       AppleShowAllExtensions = true;
-      AppleShowAllFiles = true;
+      AppleShowAllFiles = false;
       ShowPathbar = true;
       ShowStatusBar = true;
       FXPreferredViewStyle = "Nlsv"; # list view
@@ -38,8 +38,13 @@
     NSGlobalDomain = {
       AppleInterfaceStyleSwitchesAutomatically = true;
       AppleShowScrollBars = "WhenScrolling";
-      KeyRepeat = 2;
-      InitialKeyRepeat = 15;
+      # Key repeat: values are in 15 ms units, LOWER = FASTER.
+      # KeyRepeat (interval between repeats while held):
+      #   1 = 15 ms (fastest, below UI) | 2 = 30 ms (UI fastest) | 6 = 90 ms | 120 = UI slowest
+      KeyRepeat = 1;
+      # InitialKeyRepeat (delay before repeating starts):
+      #   10 = 150 ms (below UI) | 15 = 225 ms (UI shortest) | 25 = 375 ms | 68 = 1 s | 120 = UI longest
+      InitialKeyRepeat = 10;
       ApplePressAndHoldEnabled = false; # key repeat instead of accent popup
       NSAutomaticSpellingCorrectionEnabled = false;
       NSAutomaticCapitalizationEnabled = false;
