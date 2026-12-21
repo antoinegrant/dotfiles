@@ -9,8 +9,10 @@ project's own CLAUDE.md or AGENTS.md, not here.
   are managed by chezmoi. Repo: ~/.local/share/chezmoi (`dot` = its justfile).
 - Don't install tools imperatively (`brew install`, `npm -g`, `pip install`,
   `nix profile add`). Use the project's own tooling (nix shell, devenv, uv,
-  lockfiles), or propose adding the tool to nix/modules/packages.nix (CLI)
-  or homebrew.nix (apps), then `dot apply`.
+  lockfiles), or propose adding the tool: CLI in nixpkgs → nix/modules/packages.nix;
+  CLI not in nixpkgs → a pinned nix/pkgs/<name>.nix if it must stay in step with
+  something else (e.g. plannotator-tui and its Pi link), else the maker's Homebrew
+  tap as a flake input; apps → homebrew.nix. Then `dot apply`.
 - Don't edit chezmoi-managed files in ~ directly: edit the source in the repo,
   then `chezmoi apply`; or edit, then `chezmoi re-add`. `chezmoi managed`
   lists them. Machine-only settings go in ~/.zshrc.local / ~/.ssh/config.local.
