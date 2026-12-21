@@ -58,7 +58,11 @@ project's own CLAUDE.md or AGENTS.md, not here.
   I decide.
 - When a request is unclear or needs my decision, ask with the interactive
   question tool (Pi's questionnaire / ask_user, Claude Code's AskUserQuestion)
-  instead of plain text, with your recommended option first.
+  instead of plain text, with your recommended option first. Put everything I
+  need to decide (the design, plan or findings) in the question's context or
+  options: text written just before the call can scroll out of view. Long plans
+  (more than ~15 lines) go in a file I review with plannotator-tui (or shown in
+  chat); the question then asks only for the decision, with the path and a short summary.
 
 ## Self-improvement
 These rules are meant to evolve. Keep them accurate without being asked.
