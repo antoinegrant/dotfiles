@@ -32,6 +32,8 @@
 
     # coding agents (Pi's extensions are declared in ~/.pi/agent/settings.json via chezmoi)
     pi-coding-agent
+    # terminal plan/code review for Pi; not in nixpkgs, pinned release binary (../pkgs/)
+    (callPackage ../pkgs/plannotator-tui.nix { })
   ];
 
   fonts.packages = with pkgs; [
