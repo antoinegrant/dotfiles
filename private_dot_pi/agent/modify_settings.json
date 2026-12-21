@@ -20,7 +20,9 @@
 {{- $packages = append $packages "npm:pi-ask-user" -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
 
-{{- /* No `skills` list needed: Pi already discovers every skill under ~/.claude/skills/ (ours from private_dot_claude/skills/, plus claude.ai's synced/). */ -}}
+{{- /* Pi doesn't look in ~/.claude/skills/ by default (docs/skills.md lists ~/.pi/agent/skills and ~/.agents/skills), */ -}}
+{{- /* so point it there: ours from private_dot_claude/skills/, plus claude.ai's synced/ (found recursively). */ -}}
+{{- $settings = setValueAtPath "skills" (list "~/.claude/skills") $settings -}}
 
 {{- /* Pi comes from nixpkgs: stop `pi update` from installing Pi over it with npm. */ -}}
 {{- $settings = setValueAtPath "selfUpdateCommand" (list "sh" "-c" "echo 'Pi is managed by Nix: run dot update' >&2; exit 1") $settings -}}

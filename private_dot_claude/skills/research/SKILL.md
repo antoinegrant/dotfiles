@@ -1,6 +1,6 @@
 ---
 name: research
-description: Start, decide or revisit a research topic: in the current project's research/ folder, or in ~/Development/research when not in a project. Use for "/research <subject>", "/research decide <slug>", "/research revisit", or when the user asks to research, compare options for, or record a decision about a subject.
+description: 'Start, decide or revisit a research topic: in the current project''s research/ folder, or in ~/Development/research when not in a project. Use for "/research <subject>", "/research decide <slug>", "/research revisit", or when the user asks to research, compare options for, or record a decision about a subject.'
 ---
 
 # Research
