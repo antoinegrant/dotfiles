@@ -34,6 +34,12 @@
 {{- end -}}
 {{- $settings = setValueAtPath "skills" $skills $settings -}}
 
+{{- /* Default model for new sessions: Sonnet 5.5 for everyday work; plan-mode.ts switches to Opus 5.5 while planning. */ -}}
+{{- /* Overrides a default picked in Pi on each apply. Revisit 2027-01-04 with /session data, see */ -}}
+{{- /* ~/Development/research/topics/2026-12-pi-model-routing/. */ -}}
+{{- $settings = setValueAtPath "defaultProvider" "anthropic" $settings -}}
+{{- $settings = setValueAtPath "defaultModel" "claude-sonnet-5-5" $settings -}}
+
 {{- /* Pi comes from nixpkgs: stop `pi update` from installing Pi over it with npm. */ -}}
 {{- $settings = setValueAtPath "selfUpdateCommand" (list "sh" "-c" "echo 'Pi is managed by Nix: run dot update' >&2; exit 1") $settings -}}
 

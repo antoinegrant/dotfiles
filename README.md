@@ -115,6 +115,8 @@ While planning, Pi can only read and write its plan file, `PLAN-<title>.md` at t
   in Pi's terminal: select text, `c` to comment, `E` to send notes back (Pi revises and reopens),
   `A` to approve.
 - After approval Pi waits for you to say go, and deletes the plan file once the work is done.
+- **Models:** new sessions start on Sonnet 5.5 (`defaultModel` in `modify_settings.json`); plan mode switches to Opus 5.5; approving switches to Sonnet 5.5 (unless you picked
+  another model while planning). Change `PLAN_MODEL` / `BUILD_MODEL` at the top of `plan-mode.ts`.
 - **Bumping plannotator-tui:** change the version and hash in `nix/pkgs/plannotator-tui.nix` (hash
   from the release's `SHA256SUMS`), and copy `plannotator-tui.ts` from the same release tag into
   `private_dot_pi/agent/extensions/`. The two must match.
