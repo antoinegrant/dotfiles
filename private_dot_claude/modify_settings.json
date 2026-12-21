@@ -1,7 +1,7 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /*
   Claude Code writes this file itself (/config, /permissions), so chezmoi only adds the rules
-  below and keeps everything else, including other `ask` rules. To drop a rule, delete it here
+  below and keeps everything else, including other `ask` and `allow` rules. To drop a rule, delete it here
   and in ~/.claude/settings.json.
 */ -}}
 {{- $settings := dict -}}
@@ -28,10 +28,14 @@
   "Bash(sudo *)"
   "Bash(osascript *administrator privileges*)"
 -}}
+{{- /* Saving a correction (see "Corrections" in CLAUDE.md) shouldn't need an approval. */ -}}
+{{- $allow := list "Edit(~/.config/agents/corrections.md)" -}}
 {{- $permissions := dict -}}
 {{- if hasKey $settings "permissions" -}}{{- $permissions = $settings.permissions -}}{{- end -}}
-{{- $existing := list -}}
-{{- if hasKey $permissions "ask" -}}{{- $existing = $permissions.ask -}}{{- end -}}
-{{- $settings = setValueAtPath "permissions.ask" (concat $existing $ask | uniq) $settings -}}
+{{- range $key, $rules := dict "ask" $ask "allow" $allow -}}
+{{-   $existing := list -}}
+{{-   if hasKey $permissions $key -}}{{- $existing = index $permissions $key -}}{{- end -}}
+{{-   $settings = setValueAtPath (printf "permissions.%s" $key) (concat $existing $rules | uniq) $settings -}}
+{{- end -}}
 
 {{- $settings | toPrettyJson "  " }}

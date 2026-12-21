@@ -71,12 +71,15 @@ These rules are meant to evolve. Keep them accurate without being asked.
 
 **Corrections.** When I correct you (tell you to do something differently,
 undo your change, or repeat an instruction):
-1. First time: fix it, and save it as a feedback memory with the reason.
-2. If a memory shows I've corrected the same kind of thing before, or I
-   correct it again in this session, it's a pattern: promote it to a rule.
+1. First time: fix it, and add a line to `~/.config/agents/corrections.md`: date, what
+   to do, why, and the project if it's only true there. Claude Code and Pi both load it
+   in every session. Don't use Claude Code's own memory for this: it's kept per folder
+   and Pi can't see it. No secrets, and never in a repo (the dotfiles repo is public).
+2. If that file already has the same kind of correction, or I correct it again in
+   this session, it's a pattern: promote it to a rule.
    Write it into the right file, then tell me in one line what you added.
    - True everywhere → this file. True for one project → that project's CLAUDE.md.
-   - After promoting it, delete or update the memory so the two don't drift.
+   - After promoting it, delete its line there so the two don't drift.
 
 **System changes.** When something these rules describe changes (a tool is
 added or removed, the dotfiles layout or a workflow changes, or I state a new
