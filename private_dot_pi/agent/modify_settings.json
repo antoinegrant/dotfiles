@@ -19,6 +19,11 @@
 {{- $packages = append $packages "npm:pi-next-prompt@0.1.6" -}}
 {{- /* ask_user tool with multi-select and search, plus an ask-user skill; complements the local questionnaire.ts. Reviewed 0.17.2 (~3.9k lines): no network calls, runs no commands, reads only its settings in ~/.pi/agent and PI_ASK_USER_* env. */ -}}
 {{- $packages = append $packages "npm:pi-ask-user@0.17.2" -}}
+{{- /* Plannotator: plan mode with browser review (inline comments, plan diff). pi-package-review WAIVED: 122k lines */ -}}
+{{- /* plus a 46 MB bundled UI, too large to review; trusted on wide use instead. Bump rarely and on purpose. Its */ -}}
+{{- /* network features are off in ~/.plannotator/config.json and NO_ANON_PING in .zshrc. Waits after approval */ -}}
+{{- /* (private_dot_pi/agent/plannotator.json). See research/topics/2026-12-pi-plan-review-permissions. */ -}}
+{{- $packages = append $packages "npm:@plannotator/pi-extension@0.29.49" -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
 
 {{- /* Pi doesn't look in ~/.claude/skills/ by default (docs/skills.md lists ~/.pi/agent/skills and ~/.agents/skills), */ -}}
