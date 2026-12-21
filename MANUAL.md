@@ -7,7 +7,8 @@
 
 ## After bootstrap
 - [ ] Turn on Location Services so the automatic time zone works (Privacy & Security → Location Services).
-- [ ] 1Password: sign in, then Settings → Developer → turn on **CLI integration** (Pi's API key and the step below use `op`).
+- [ ] 1Password: sign in, then Settings → Developer → turn on **CLI integration** (Pi's API key and the GitHub SSH key steps use `op`).
+- [ ] Pi's Anthropic key: copy it from 1Password to the Keychain with the command in README.md, under Credentials.
 - [ ] `gh auth login`
 - [ ] GitHub SSH key (push and commit signing): copy it from 1Password and store its passphrase in the Keychain:
   `op read "op://Development/GitHub SSH/private key?ssh-format=openssh" > ~/.ssh/id_ed25519_github && chmod 600 ~/.ssh/id_ed25519_github`,

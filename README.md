@@ -138,12 +138,20 @@ Personal is only for things that aren't about development.
   this repo, `~/.config`, `~/.ssh` and `~/Development` for references, then
   update them after the move. Fix the source here, not the file in `~`, or the
   next `dot apply` puts the old path back.
-- **Pi's Anthropic key** is read from
-  `op://Development/Anthropic API Key/credential`. The reference is set in
-  `private_dot_pi/agent/modify_private_auth.json`.
-- **If Pi says "No API key found"**, 1Password was locked when Pi started: Pi
-  waits only 10 seconds for `op read`, then gives up for the whole session.
-  Unlock 1Password and restart Pi.
+- **Pi's Anthropic key** is read from the macOS Keychain (item `pi-anthropic`),
+  so there are no 1Password prompts. 1Password's "Anthropic API Key" item is the
+  backup. The command Pi runs is set in
+  `private_dot_pi/agent/modify_private_auth.json`. Any program running as you can
+  read the key without asking, so give it a spend limit in the Anthropic Console.
+- **New Mac, or after changing the key in 1Password:** copy it to the Keychain
+  with the command below (one 1Password approval), then restart Pi. If Pi says
+  "No API key found", the Keychain item is missing: run the same command.
+
+  ```sh
+  printf 'add-generic-password -U -a "%s" -s pi-anthropic -w "%s"\n' "$USER" \
+    "$(op read 'op://Development/Anthropic API Key/credential')" | security -i
+  ```
+
 - **GitHub SSH key** (push and commit signing) is a file,
   `~/.ssh/id_ed25519_github`, copied from 1Password's "GitHub SSH" item (kept as
   the backup). Its passphrase is in the macOS Keychain, the macOS ssh-agent

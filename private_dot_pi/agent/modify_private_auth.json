@@ -1,14 +1,15 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /*
   Pi stores logins here (`/login`), so chezmoi sets only the keys below and keeps the rest.
-  The Anthropic key is a command: Pi runs it at first use and keeps the key in memory only,
-  so the key itself is never written to disk. Needs 1Password's CLI integration turned on.
+  The Anthropic key is a command: Pi runs it at first use, so the key is never in this file.
+  It reads the macOS Keychain, not 1Password, so starting Pi asks for no approval.
+  Storing the key in the Keychain: see Credentials in README.md.
 */ -}}
 {{- $auth := dict -}}
 {{- if .chezmoi.stdin | trim -}}
 {{-   $auth = .chezmoi.stdin | fromJson -}}
 {{- end -}}
 
-{{- $auth = setValueAtPath "anthropic" (dict "type" "api_key" "key" "!op read 'op://Development/Anthropic API Key/credential'") $auth -}}
+{{- $auth = setValueAtPath "anthropic" (dict "type" "api_key" "key" "!/usr/bin/security find-generic-password -s pi-anthropic -w") $auth -}}
 
 {{- $auth | toPrettyJson "  " }}
