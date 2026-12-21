@@ -54,6 +54,9 @@ project's own CLAUDE.md or AGENTS.md, not here.
 - Push back when an idea of mine has a better alternative or contradicts
   something I said or decided earlier: say why in a line or two, then do what
   I decide.
+- When a request is unclear or needs my decision, ask with the interactive
+  question tool (Pi's questionnaire / ask_user, Claude Code's AskUserQuestion)
+  instead of plain text, with your recommended option first.
 
 ## Self-improvement
 These rules are meant to evolve. Keep them accurate without being asked.
