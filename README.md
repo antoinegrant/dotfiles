@@ -17,6 +17,7 @@ One repo, one command, whole Mac.
 | Plan review in the terminal (plannotator-tui) | Nix (pinned release) | `nix/pkgs/plannotator-tui.nix` (see [Plan mode](#plan-mode)) |
 | Per-machine differences | chezmoi templates + prompts | `.chezmoi.toml.tmpl` |
 | Secrets | 1Password `op://` references, never values | see [Credentials](#credentials) |
+| Claude Code approval rules (what it must ask before doing) | chezmoi modify template | `private_dot_claude/modify_settings.json` |
 | Pi approval rules (critical commands, plan mode) | chezmoi, tests in `tests/` | `permission-gate.ts` and `lib/` in `private_dot_pi/agent/extensions/` |
 | Global agent rules (Claude Code + Pi) | chezmoi | `private_dot_claude/CLAUDE.md`, linked to `~/.pi/agent/AGENTS.md` |
 
