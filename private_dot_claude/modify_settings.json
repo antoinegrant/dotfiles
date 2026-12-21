@@ -25,6 +25,9 @@
   "Bash(git -C * push* --force*)"
   "Bash(git -C * push* -f*)"
   "Bash(git -C * push* +*)"
+  "Bash(git -c * push* --force*)"
+  "Bash(git -c * push* -f*)"
+  "Bash(git -c * push* +*)"
   "Bash(sudo *)"
   "Bash(osascript *administrator privileges*)"
 -}}
