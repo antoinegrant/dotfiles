@@ -16,6 +16,8 @@
 {{- $packages := list -}}
 {{- /* Grey next-prompt suggestion after each reply; Tab takes it. Reviewed 0.1.6 (104 lines), see research/topics/2026-12-pi-prompt-suggestions. */ -}}
 {{- $packages = append $packages "npm:pi-next-prompt" -}}
+{{- /* ask_user tool with multi-select and search, plus an ask-user skill; complements the local questionnaire.ts. Reviewed 0.17.2 (~3.9k lines): no network calls, runs no commands, reads only its settings in ~/.pi/agent and PI_ASK_USER_* env. */ -}}
+{{- $packages = append $packages "npm:pi-ask-user" -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
 
 {{- /* No `skills` list needed: Pi already discovers every skill under ~/.claude/skills/ (ours from private_dot_claude/skills/, plus claude.ai's synced/). */ -}}
