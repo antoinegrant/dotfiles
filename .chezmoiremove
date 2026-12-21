@@ -1,5 +1,5 @@
 # Files chezmoi deletes from ~ on apply (no longer managed)
 .config/1Password/ssh/agent.toml
-# Plannotator browser extension config (replaced by plannotator-tui, 2026-12-21)
+# Plannotator browser extension config (replaced by plannotator-tui, 2026-12-20)
 .pi/agent/plannotator.json
 .plannotator/config.json
