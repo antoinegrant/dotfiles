@@ -10,8 +10,9 @@
  *   file, only if plan mode created it.
  * - submit_plan opens `plannotator-tui <plan> --gate` in Pi's terminal. Approve → plan mode
  *   off, Pi waits for "go". Send notes → Pi revises and resubmits. Quit → Pi asks.
- * - Models: turning plan mode on switches to PLAN_MODEL; approving switches to BUILD_MODEL, only
- *   if the session is still on PLAN_MODEL (a model picked by hand while planning is kept).
+ * - Models: turning plan mode on switches to PLAN_MODEL; approving switches to BUILD_MODEL, and
+ *   turning it off without approval returns to the model from before plan mode. Both only if
+ *   the session is still on PLAN_MODEL (a model picked by hand while planning is kept).
  *   Decided in ~/Development/research/topics/2026-12-pi-plan-build-model-routing/.
  *
  * Based on Pi 1.10.0's examples/extensions/plan-mode (tool switching, bash allowlist, state,
@@ -31,7 +32,8 @@ import { Type } from "typebox";
 import { type Ran, ranNotice, runInPlace } from "./plannotator-tui.ts";
 
 const SUBMIT_TOOL = "submit_plan";
-// Strong model to plan, cheaper one to build. Revisit with /session cost per model over time.
+// Plan mode on → PLAN_MODEL; plan approved → BUILD_MODEL (only if still on PLAN_MODEL).
+// Revisit with /session cost per model.
 const PLAN_MODEL = { provider: "anthropic", id: "claude-opus-5-5" };
 const BUILD_MODEL = { provider: "anthropic", id: "claude-sonnet-5-5" };
 const PLAN_NAME = /^PLAN-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
@@ -116,6 +118,8 @@ interface PlanState {
 	toolsBefore?: string[];
 	planFile?: string;
 	planFileCreated?: boolean;
+	/** Model before plan mode turned on, restored when it's turned off without approval. */
+	modelBefore?: { provider: string; id: string };
 }
 
 interface GateResult {
@@ -157,9 +161,33 @@ export default function planMode(pi: ExtensionAPI): void {
 		}
 	};
 
-	const setPlanMode = async (ctx: ExtensionContext, on: boolean, quiet = false) => {
+	let modelQueue: Promise<void> = Promise.resolve();
+	const queueModel = (fn: () => Promise<void>) => (modelQueue = modelQueue.then(fn, fn));
+
+	const enterPlanModel = async (ctx: ExtensionContext) => {
+		if (ctx.model && !isModel(ctx, PLAN_MODEL)) state.modelBefore = { provider: ctx.model.provider, id: ctx.model.id };
+		await switchModel(ctx, PLAN_MODEL);
+	};
+
+	/** Leave the plan model (if still on it) for `to`; a model picked by hand is kept. */
+	const leavePlanModel = async (ctx: ExtensionContext, to?: { provider: string; id: string }) => {
+		if (to && isModel(ctx, PLAN_MODEL)) await switchModel(ctx, to);
+		state.modelBefore = undefined;
+	};
+
+	/** `afterOff`: model to use when turning off (default: the one from before plan mode). */
+	const setPlanMode = async (
+		ctx: ExtensionContext,
+		on: boolean,
+		quiet = false,
+		afterOff?: { provider: string; id: string },
+	) => {
+		// Set the state before awaiting the model switch, so a quick second toggle sees it.
+		const was = state.enabled;
 		state.enabled = on;
-		if (on) await switchModel(ctx, PLAN_MODEL);
+		// Model switches run one after another, so a quick on/off ends on the right model.
+		if (on && !was) await queueModel(() => enterPlanModel(ctx));
+		if (!on && was) await queueModel(() => leavePlanModel(ctx, afterOff ?? state.modelBefore));
 		if (on) enableTools();
 		else restoreTools();
 		if (!quiet) ctx.ui.notify(on ? "Plan mode on: read-only except the plan file." : "Plan mode off: full access restored.");
@@ -252,8 +280,7 @@ export default function planMode(pi: ExtensionAPI): void {
 
 			const notes = result.feedback?.trim();
 			if (result.decision === "approved") {
-				await setPlanMode(ctx, false, true);
-				if (isModel(ctx, PLAN_MODEL)) await switchModel(ctx, BUILD_MODEL);
+				await setPlanMode(ctx, false, true, BUILD_MODEL);
 				ctx.ui.notify(`Plan approved. Plan mode off, now on ${ctx.model?.id ?? "the current model"}; say go to implement.`);
 				return {
 					content: [
@@ -339,8 +366,8 @@ You are in plan mode: explore and plan, don't change anything.
 			.pop() as { data?: PlanState } | undefined;
 		if (saved?.data) state = { ...saved.data };
 		if (pi.getFlag("plan") === true) {
+			if (!state.enabled) await enterPlanModel(ctx);
 			state.enabled = true;
-			await switchModel(ctx, PLAN_MODEL);
 		}
 		if (state.enabled) enableTools();
 		updateStatus(ctx);
