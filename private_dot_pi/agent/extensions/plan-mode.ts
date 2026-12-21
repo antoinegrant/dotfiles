@@ -10,6 +10,9 @@
  *   file, only if plan mode created it.
  * - submit_plan opens `plannotator-tui <plan> --gate` in Pi's terminal. Approve → plan mode
  *   off, Pi waits for "go". Send notes → Pi revises and resubmits. Quit → Pi asks.
+ * - Models: turning plan mode on switches to PLAN_MODEL; approving switches to BUILD_MODEL, only
+ *   if the session is still on PLAN_MODEL (a model picked by hand while planning is kept).
+ *   Decided in ~/Development/research/topics/2026-12-pi-plan-build-model-routing/.
  *
  * Based on Pi 1.10.0's examples/extensions/plan-mode (tool switching, bash allowlist, state,
  * context filtering). Reuses runInPlace from the plannotator-tui link (same folder).
@@ -28,6 +31,9 @@ import { Type } from "typebox";
 import { type Ran, ranNotice, runInPlace } from "./plannotator-tui.ts";
 
 const SUBMIT_TOOL = "submit_plan";
+// Strong model to plan, cheaper one to build. Revisit with /session cost per model over time.
+const PLAN_MODEL = { provider: "anthropic", id: "claude-opus-5-5" };
+const BUILD_MODEL = { provider: "anthropic", id: "claude-sonnet-5-5" };
 const PLAN_NAME = /^PLAN-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const CONTEXT_TAG = "[PLAN MODE ACTIVE]";
 
@@ -140,8 +146,20 @@ export default function planMode(pi: ExtensionAPI): void {
 		state.toolsBefore = undefined;
 	};
 
-	const setPlanMode = (ctx: ExtensionContext, on: boolean, quiet = false) => {
+	const isModel = (ctx: ExtensionContext, m: { provider: string; id: string }) =>
+		ctx.model?.provider === m.provider && ctx.model?.id === m.id;
+
+	const switchModel = async (ctx: ExtensionContext, m: { provider: string; id: string }) => {
+		if (isModel(ctx, m)) return;
+		const model = ctx.modelRegistry.find(m.provider, m.id);
+		if (!model || !(await pi.setModel(model))) {
+			ctx.ui.notify(`Plan mode: couldn't switch to ${m.provider}/${m.id}; kept the current model.`, "warning");
+		}
+	};
+
+	const setPlanMode = async (ctx: ExtensionContext, on: boolean, quiet = false) => {
 		state.enabled = on;
+		if (on) await switchModel(ctx, PLAN_MODEL);
 		if (on) enableTools();
 		else restoreTools();
 		if (!quiet) ctx.ui.notify(on ? "Plan mode on: read-only except the plan file." : "Plan mode off: full access restored.");
@@ -234,8 +252,9 @@ export default function planMode(pi: ExtensionAPI): void {
 
 			const notes = result.feedback?.trim();
 			if (result.decision === "approved") {
-				setPlanMode(ctx, false, true);
-				ctx.ui.notify("Plan approved. Plan mode off; say go to implement.");
+				await setPlanMode(ctx, false, true);
+				if (isModel(ctx, PLAN_MODEL)) await switchModel(ctx, BUILD_MODEL);
+				ctx.ui.notify(`Plan approved. Plan mode off, now on ${ctx.model?.id ?? "the current model"}; say go to implement.`);
 				return {
 					content: [
 						{
@@ -319,7 +338,10 @@ You are in plan mode: explore and plan, don't change anything.
 			.filter((e: { type: string; customType?: string }) => e.type === "custom" && e.customType === "plan-mode")
 			.pop() as { data?: PlanState } | undefined;
 		if (saved?.data) state = { ...saved.data };
-		if (pi.getFlag("plan") === true) state.enabled = true;
+		if (pi.getFlag("plan") === true) {
+			state.enabled = true;
+			await switchModel(ctx, PLAN_MODEL);
+		}
 		if (state.enabled) enableTools();
 		updateStatus(ctx);
 	});
