@@ -1,0 +1,85 @@
+{
+  "areas": [
+    {
+      "id": "instructions",
+      "name": "Global rules and project instructions",
+      "focus": "What belongs in CLAUDE.md and AGENTS.md, how long and how specific, what should be a skill, setting or hook instead.",
+      "docs": ["claude:best-practices", "claude:memory", "pi:how-pi-works"],
+      "guides": [
+        { "title": "Effective context engineering for AI agents (Anthropic)", "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" }
+      ]
+    },
+    {
+      "id": "permissions",
+      "name": "Permissions and safety",
+      "focus": "What runs without asking, what must ask, sandboxing, secrets, project trust, prompt injection.",
+      "docs": ["claude:permissions", "claude:sandboxing", "pi:security"],
+      "guides": [
+        { "title": "Claude Code sandboxing (Anthropic)", "url": "https://www.anthropic.com/research/claude-code-sandboxing" }
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Checking the agent's work, and evals",
+      "focus": "How the agent verifies its own work, tests it can't weaken, and how to tell whether a setup change helped.",
+      "docs": ["claude:best-practices"],
+      "guides": [
+        { "title": "Demystifying evals for AI agents (Anthropic)", "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents" },
+        { "title": "Evals FAQ (Hamel Husain)", "url": "https://hamel.dev/blog/posts/evals-faq/" },
+        { "title": "Testing for coding agents (Addy Osmani)", "url": "https://addyo.substack.com/p/testing-for-coding-agents" }
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Skills and prompt templates",
+      "focus": "Descriptions that trigger at the right time, size, supporting files, which prompts should be skills.",
+      "docs": ["claude:skills", "pi:skills", "pi:prompt-templates"],
+      "guides": [
+        { "title": "Equipping agents for the real world with Agent Skills (Anthropic)", "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" }
+      ]
+    },
+    {
+      "id": "hooks",
+      "name": "Hooks and extensions",
+      "focus": "Rules that should be enforced by code instead of text: Claude Code hooks, Pi extensions.",
+      "docs": ["claude:hooks-guide", "pi:extensions"],
+      "guides": []
+    },
+    {
+      "id": "context",
+      "name": "Context and memory",
+      "focus": "What fills the context window, compaction, what is remembered between sessions and where.",
+      "docs": ["claude:context-window", "claude:memory", "pi:compaction"],
+      "guides": [
+        { "title": "Components of agent memory (Anthropic)", "url": "https://www.anthropic.com/research/components-of-agent-memory" }
+      ]
+    },
+    {
+      "id": "planning",
+      "name": "Planning, subagents and long tasks",
+      "focus": "Plan first or not, when to split work across agents, how a long task keeps its state.",
+      "docs": ["claude:sub-agents", "claude:common-workflows"],
+      "guides": [
+        { "title": "Building effective agents (Anthropic)", "url": "https://www.anthropic.com/research/building-effective-agents" },
+        { "title": "Effective harnesses for long-running agents (Anthropic)", "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" },
+        { "title": "Agentic engineering patterns (Simon Willison)", "url": "https://simonwillison.net/guides/agentic-engineering-patterns/" }
+      ]
+    },
+    {
+      "id": "models",
+      "name": "Model choice and cost",
+      "focus": "Default model per kind of work, effort and thinking levels, prompt caching, what a session costs.",
+      "docs": ["claude:model-config", "claude:costs", "pi:models"],
+      "guides": []
+    },
+    {
+      "id": "tools",
+      "name": "Tools and MCP servers",
+      "focus": "Which tools and servers are loaded, their context cost, tool descriptions, custom tools.",
+      "docs": ["claude:mcp", "pi:mcp"],
+      "guides": [
+        { "title": "Writing tools for agents (Anthropic)", "url": "https://www.anthropic.com/research/writing-tools-for-agents" }
+      ]
+    }
+  ]
+}
