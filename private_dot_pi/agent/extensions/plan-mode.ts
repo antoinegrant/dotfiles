@@ -3,7 +3,8 @@
  *
  * - /plan, Ctrl+Alt+P or `pi --plan` toggles plan mode (status bar: ⏸ plan).
  * - While planning, edit/write only reach the plan file and bash is limited to read-only
- *   commands (a guardrail, not a sandbox; the permission check is a separate, later step).
+ *   commands (lib/read-only.ts; a guardrail, not a sandbox). Outside plan mode, permission-gate.ts
+ *   asks before critical commands.
  * - The plan file is PLAN-<short-title>.md at the git root, else in ~/Development (ignored by
  *   git globally). It stays through implementation: on approval Pi is told to delete it once
  *   the work is done and verified. Fallback: starting a new plan deletes the previous plan
@@ -15,7 +16,7 @@
  *   the session is still on PLAN_MODEL (a model picked by hand while planning is kept).
  *   Decided in ~/Development/research/topics/2026-12-pi-plan-build-model-routing/.
  *
- * Based on Pi 1.10.0's examples/extensions/plan-mode (tool switching, bash allowlist, state,
+ * Based on Pi 1.10.0's examples/extensions/plan-mode (tool switching, state,
  * context filtering). Reuses runInPlace from the plannotator-tui link (same folder).
  * Design: ~/Development/research/topics/2026-12-pi-plan-review-tui/.
  */
@@ -29,6 +30,7 @@ import type { TextContent } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { Key } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
+import { isSafeCommand } from "./lib/read-only.ts";
 import { type Ran, ranNotice, runInPlace } from "./plannotator-tui.ts";
 
 const SUBMIT_TOOL = "submit_plan";
@@ -38,50 +40,6 @@ const PLAN_MODEL = { provider: "anthropic", id: "claude-opus-5-5" };
 const BUILD_MODEL = { provider: "anthropic", id: "claude-sonnet-5-5" };
 const PLAN_NAME = /^PLAN-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const CONTEXT_TAG = "[PLAN MODE ACTIVE]";
-
-// ---------------------------------------------------------------------------
-// Read-only bash check. From the official example's utils.ts, tightened: every part of a
-// chained or piped command must be safe, command substitution is refused, and env/printenv
-// (secrets), awk (system()) and curl/wget writing to files are out.
-
-const DESTRUCTIVE = [
-	/\b(rm|rmdir|mv|cp|mkdir|touch|chmod|chown|chgrp|ln|tee|truncate|dd|shred)\b/i,
-	/(^|[^<])>(?!>)/,
-	/>>/,
-	/\b(npm|yarn|pnpm)\s+(install|uninstall|update|ci|link|publish|add|remove)/i,
-	/\bpip3?\s+(install|uninstall)/i,
-	/\bbrew\s+(install|uninstall|upgrade)/i,
-	/\bgit\s+(add|commit|push|pull|merge|rebase|reset|checkout|switch|restore|branch\s+-[dDmM]|stash|cherry-pick|revert|tag|init|clone|clean|apply)\b/i,
-	/\b(sudo|su|kill|pkill|killall|reboot|shutdown)\b/i,
-	/\b(vim?|nano|emacs|code|subl)\b/i,
-	/\b(curl|wget)\b.*\s(-o|-O|--output|--output-document)\b/i,
-];
-
-const SAFE = [
-	/^cd(\s|$)/,
-	/^(cat|head|tail|less|more|grep|find|ls|pwd|echo|printf|wc|sort|uniq|diff|file|stat|du|df|tree|which|whereis|type|uname|whoami|id|date|uptime|ps|jq|rg|fd|bat|eza|basename|dirname|realpath|readlink)\b/,
-	/^git\s+(status|log|diff|show|branch|remote|config\s+--get|ls-files|ls-tree|rev-parse|blame|describe|shortlog|grep)\b/i,
-	/^npm\s+(list|ls|view|info|search|outdated|audit)\b/i,
-	/^(node|python3?)\s+--version\b/i,
-	/^curl\s/i,
-	/^wget\s+-O\s*-/i,
-	/^sed\s+-n\b/i,
-	/^(chezmoi\s+(diff|managed|cat|data|status|source-path|target-path)|nix\s+(eval|search|flake\s+(show|metadata)))\b/i,
-];
-
-export function isSafeCommand(command: string): boolean {
-	if (/\$\(|`|<\(/.test(command)) return false;
-	// Discarding output (2>/dev/null, >/dev/null, 2>&1) writes nothing, so it's allowed.
-	const cleaned = command.replace(/\s*\d?>\s*\/dev\/null|\s*2>&1/g, "");
-	const parts = cleaned
-		.split(/\|\||&&|[;|\n]/)
-		.map((p) => p.trim())
-		// `git -C <dir> <sub>` is the same command as `git <sub>` in <dir>.
-		.map((p) => p.replace(/^git\s+-C\s+("[^"]*"|'[^']*'|\S+)\s+/, "git "))
-		.filter(Boolean);
-	if (parts.length === 0) return false;
-	return parts.every((part) => !DESTRUCTIVE.some((p) => p.test(part)) && SAFE.some((p) => p.test(part)));
-}
 
 // ---------------------------------------------------------------------------
 // Plan folder and files
@@ -233,7 +191,7 @@ export default function planMode(pi: ExtensionAPI): void {
 			if (!isSafeCommand(command)) {
 				return {
 					block: true,
-					reason: `Plan mode: only read-only commands run while planning (no chaining into other commands, no $(...)). Use /plan to leave plan mode first.\nCommand: ${command}`,
+					reason: `Plan mode: only known read-only commands run while planning, with no $(...) and no writing to files. Use /plan to leave plan mode first.\nCommand: ${command}`,
 				};
 			}
 		}

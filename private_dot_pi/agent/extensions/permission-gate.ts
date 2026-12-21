@@ -12,7 +12,7 @@
  *   secret       private keys, .env files, 1Password values, keychain passwords
  *   remote-code  running a downloaded script (curl … | sh)
  *   upload       sending a local file to another host
- *   gate         changing this file
+ *   gate         changing this file or the shell parser it uses (lib/shell-parse.ts)
  * Everything else runs without asking: edits, installs, tests, commits, plain rm of a file.
  * With no UI to ask in (pi -p), these are blocked.
  *
@@ -25,6 +25,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { type Cmd, type Item, MKTEMP, parseShell, SUB } from "./lib/shell-parse.ts";
 
 export interface Hit {
 	kind: string;
@@ -34,171 +35,6 @@ export interface Hit {
 
 /** Kinds you can allow for the rest of the session. The others ask every time. */
 const REMEMBER = new Set(["push", "publish", "secret", "upload"]);
-
-// ---------------------------------------------------------------------------
-// Shell parsing: enough to find every command a line would run, ignoring quoted text and
-// heredoc bodies that are only data. It never runs anything.
-
-interface Cmd {
-	words: string[];
-	/** Commands inside $(…), backticks and <(…) of this command. */
-	subs: Item[][];
-	/** Redirect targets, with their operator. */
-	redirs: { op: string; target: string }[];
-	heredoc: string;
-	/** Operator before this command: "|", "&&", ";"… */
-	before: string;
-}
-type Item = Cmd | { group: Item[]; before: string };
-
-const SUB = "\x01"; // stands for the output of a substitution, which we can't know
-const MKTEMP = "/tmp/mktemp-dir";
-
-class Parser {
-	private i = 0;
-	private pending: { cmd: Cmd; end: string; strip: boolean; raw: boolean }[] = [];
-	private readonly s: string;
-	constructor(s: string) {
-		this.s = s;
-	}
-
-	/** Parse up to `close` (")" or "`"), or to the end. */
-	list(close = ""): Item[] {
-		const items: Item[] = [];
-		let before = "";
-		let cmd: Cmd | undefined;
-		let word: string | undefined;
-		let redir: string | undefined;
-		const cur = () => (cmd ??= { words: [], subs: [], redirs: [], heredoc: "", before });
-		const endWord = () => {
-			if (word === undefined) return;
-			if (redir !== undefined) cur().redirs.push({ op: redir, target: word });
-			else cur().words.push(word);
-			word = redir = undefined;
-		};
-		const endCmd = (op: string) => {
-			endWord();
-			if (cmd) items.push(cmd);
-			cmd = undefined;
-			before = op;
-		};
-		const s = this.s;
-		while (this.i < s.length) {
-			const c = s[this.i];
-			const two = s.slice(this.i, this.i + 2);
-			if (c === close) {
-				this.i++;
-				endCmd("");
-				return items;
-			}
-			if (c === "\\") {
-				if (s[this.i + 1] !== "\n") word = (word ?? "") + (s[this.i + 1] ?? "");
-				this.i += 2;
-			} else if (c === "'") {
-				const end = s.indexOf("'", this.i + 1);
-				word = (word ?? "") + s.slice(this.i + 1, end < 0 ? undefined : end);
-				this.i = end < 0 ? s.length : end + 1;
-			} else if (c === '"') {
-				this.i++;
-				word = (word ?? "") + this.quoted(cur());
-			} else if (two === "$(" || two === "<(" || two === ">(" || c === "`") {
-				word = (word ?? "") + this.sub(cur());
-			} else if (two === "<<" && s[this.i + 2] !== "<") {
-				endWord();
-				this.i += 2;
-				const strip = s[this.i] === "-";
-				if (strip) this.i++;
-				const m = /^[ \t]*(?:'([^'\n]*)'|"([^"\n]*)"|\\?([^\s;|&<>()]+))/.exec(s.slice(this.i));
-				if (m) {
-					this.i += m[0].length;
-					const raw = m[1] !== undefined || m[2] !== undefined || m[0].includes("\\");
-					this.pending.push({ cmd: cur(), end: m[1] ?? m[2] ?? m[3], strip, raw });
-				}
-			} else if (c === ">" || c === "<" || two === "&>") {
-				if (word !== undefined && /^\d+$/.test(word)) word = undefined; // 2>…
-				endWord();
-				const op = /^(&>>|&>|>>|>&|>\||<<<|<&|<>|>|<)/.exec(s.slice(this.i))?.[0] ?? c;
-				this.i += op.length;
-				cur();
-				redir = op;
-			} else if (c === "\n") {
-				endCmd(";");
-				this.i++;
-				this.heredocs();
-			} else if (c === "(") {
-				endCmd(before);
-				this.i++;
-				items.push({ group: this.list(")"), before });
-				before = ";";
-			} else if (c === ")" || c === ";") {
-				endCmd(";");
-				this.i++;
-			} else if (c === "|" || c === "&") {
-				const op = two === "||" || two === "&&" || two === "|&" ? two : c;
-				endCmd(op === "|&" ? "|" : op);
-				this.i += op.length;
-			} else if (c === " " || c === "\t" || c === "\r") {
-				endWord();
-				this.i++;
-			} else if (c === "#" && word === undefined) {
-				while (this.i < s.length && s[this.i] !== "\n") this.i++;
-			} else {
-				word = (word ?? "") + c;
-				this.i++;
-			}
-		}
-		endCmd("");
-		return items;
-	}
-
-	/** Inside double quotes: only \, $(…) and backticks are special. */
-	private quoted(cmd: Cmd): string {
-		let out = "";
-		while (this.i < this.s.length) {
-			const c = this.s[this.i];
-			if (c === '"') {
-				this.i++;
-				break;
-			}
-			if (c === "\\") {
-				const next = this.s[this.i + 1] ?? "";
-				out += next === "\n" ? "" : '$`"\\'.includes(next) ? next : c + next;
-				this.i += 2;
-			} else if (c === "`" || this.s.startsWith("$(", this.i)) out += this.sub(cmd);
-			else {
-				out += c;
-				this.i++;
-			}
-		}
-		return out;
-	}
-
-	private sub(cmd: Cmd): string {
-		const tick = this.s[this.i] === "`";
-		this.i += tick ? 1 : 2;
-		const items = this.list(tick ? "`" : ")");
-		cmd.subs.push(items);
-		const only = items.length === 1 && "words" in items[0] ? items[0] : undefined;
-		return only?.words[0] === "mktemp" ? MKTEMP : SUB;
-	}
-
-	/** Read the bodies of the heredocs opened on the line that just ended. */
-	private heredocs(): void {
-		for (const h of this.pending.splice(0)) {
-			const body: string[] = [];
-			while (this.i < this.s.length) {
-				const nl = this.s.indexOf("\n", this.i);
-				const line = this.s.slice(this.i, nl < 0 ? undefined : nl);
-				this.i = nl < 0 ? this.s.length : nl + 1;
-				if ((h.strip ? line.replace(/^\t+/, "") : line) === h.end) break;
-				body.push(line);
-			}
-			h.cmd.heredoc = body.join("\n");
-			// An unquoted delimiter still runs $(…) and backticks in the body.
-			if (!h.raw) new Parser(`${h.cmd.heredoc}"`).quoted(h.cmd);
-		}
-	}
-}
 
 // ---------------------------------------------------------------------------
 // Paths
@@ -243,7 +79,7 @@ function isSecretPath(p: string): boolean {
 	return /^id_(rsa|ed25519|ecdsa)\w*$/.test(base) || /(^|\/)(\.aws\/credentials|\.netrc|\.npmrc|\.config\/gh\/hosts\.yml)$/.test(p) || /\.(pem|p12)$/.test(base);
 }
 
-const isGateFile = (p: string) => path.basename(p) === "permission-gate.ts";
+const isGateFile = (p: string) => /^(permission-gate|shell-parse)\.ts$/.test(path.basename(p));
 
 // ---------------------------------------------------------------------------
 // Rules
@@ -289,7 +125,7 @@ function unwrap(words: string[]): { words: string[]; viaXargs: boolean } {
 /** Everything in `command` that needs your approval. `asked`: you asked for a push. */
 export function checkBash(command: string, cwd: string, asked = false): Hit[] {
 	const hits: Hit[] = [];
-	run(new Parser(command).list(), { cwd, vars: new Map([["HOME", os.homedir()], ["TMPDIR", os.tmpdir()]]) });
+	run(parseShell(command), { cwd, vars: new Map([["HOME", os.homedir()], ["TMPDIR", os.tmpdir()]]) });
 	return hits;
 
 	function run(items: Item[], env: Env): void {
@@ -318,7 +154,7 @@ export function checkBash(command: string, cwd: string, asked = false): Hit[] {
 		const hit = (kind: string, why: string) => {
 			if (!hits.some((h) => h.kind === kind && h.what === what)) hits.push({ kind, why, what });
 		};
-		const nested = (script: string) => run(new Parser(script).list(), { cwd: env.cwd, vars: new Map(env.vars) });
+		const nested = (script: string) => run(parseShell(script), { cwd: env.cwd, vars: new Map(env.vars) });
 		const subFetches = cmd.subs.some((s) => s.some((c) => "words" in c && /^(curl|wget)$/.test(path.basename(unwrap(c.words).words[0] ?? ""))));
 
 		if (name === "cd") {
