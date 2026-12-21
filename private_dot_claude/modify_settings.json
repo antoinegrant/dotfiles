@@ -41,4 +41,11 @@
 {{-   $settings = setValueAtPath (printf "permissions.%s" $key) (concat $existing $rules | uniq) $settings -}}
 {{- end -}}
 
+{{- /* Models, matching Pi (default Sonnet, plan on Opus): opusplan plans on Opus and builds on Sonnet. */ -}}
+{{- /* Overrides a model picked with /model on each apply. fallbackModel: if the model is overloaded or */ -}}
+{{- /* unavailable, that turn (subagents and compaction too) runs on the next entry; no notice until it happens. */ -}}
+{{- /* Docs: code.claude.com/docs/en/model-config. Revisit with the Pi routing review (2027-01-04). */ -}}
+{{- $settings = setValueAtPath "model" "opusplan" $settings -}}
+{{- $settings = setValueAtPath "fallbackModel" (list "sonnet" "haiku") $settings -}}
+
 {{- $settings | toPrettyJson "  " }}
