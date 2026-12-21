@@ -38,13 +38,14 @@
     NSGlobalDomain = {
       AppleInterfaceStyleSwitchesAutomatically = true;
       AppleShowScrollBars = "WhenScrolling";
-      # Key repeat: values are in 15 ms units, LOWER = FASTER.
+      # Key repeat: values are in ~16.7 ms units (1/60 s), LOWER = FASTER.
+      # Takes effect after logging out and back in.
       # KeyRepeat (interval between repeats while held):
-      #   1 = 15 ms (fastest, below UI) | 2 = 30 ms (UI fastest) | 6 = 90 ms | 120 = UI slowest
-      KeyRepeat = 1;
-      # InitialKeyRepeat (delay before repeating starts):
-      #   10 = 150 ms (below UI) | 15 = 225 ms (UI shortest) | 25 = 375 ms | 68 = 1 s | 120 = UI longest
-      InitialKeyRepeat = 10;
+      #   1 = 17 ms (below UI) | 2 = 33 ms (UI fastest) | 3 = 50 ms | 6 = 100 ms | 120 = 2 s (UI slowest)
+      KeyRepeat = 3;
+      # InitialKeyRepeat (delay before repeating starts; too low = doubled letters on tap):
+      #   15 = 250 ms (UI shortest) | 25 = 417 ms | 35 = 583 ms | 68 = 1.1 s | 120 = 2 s (UI longest)
+      InitialKeyRepeat = 15;
       ApplePressAndHoldEnabled = false; # key repeat instead of accent popup
       NSAutomaticSpellingCorrectionEnabled = false;
       NSAutomaticCapitalizationEnabled = false;
