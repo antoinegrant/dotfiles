@@ -38,6 +38,11 @@ project's own CLAUDE.md or AGENTS.md, not here.
 - Verify your work with the project's own tests, build or linter, and report
   real results. If you couldn't verify something, say so.
 - Ask before adding a dependency or making an irreversible change.
+- Pi tools, extensions, skills and packages: before writing, editing or
+  choosing one, read the relevant Pi docs and examples (paths in Pi's system
+  prompt, or `$(dirname $(readlink -f $(which pi)))/../lib/node_modules/pi-monorepo/`),
+  check against them, and say which docs you checked. Docs change between
+  versions; best practices come from them, not from memory or a package README.
 
 ## Git
 - Never commit or push unless I ask. Never force-push a shared branch.
