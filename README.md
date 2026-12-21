@@ -17,6 +17,7 @@ One repo, one command, whole Mac.
 | Plan review in the terminal (plannotator-tui) | Nix (pinned release) | `nix/pkgs/plannotator-tui.nix` (see [Plan mode](#plan-mode)) |
 | Per-machine differences | chezmoi templates + prompts | `.chezmoi.toml.tmpl` |
 | Secrets | 1Password `op://` references, never values | see [Credentials](#credentials) |
+| Pi approval rules (critical commands, plan mode) | chezmoi, tests in `tests/` | `permission-gate.ts` and `lib/` in `private_dot_pi/agent/extensions/` |
 | Global agent rules (Claude Code + Pi) | chezmoi | `private_dot_claude/CLAUDE.md`, linked to `~/.pi/agent/AGENTS.md` |
 
 chezmoi is the entry point. `run_onchange_after_10-darwin-rebuild.sh.tmpl`
@@ -49,6 +50,7 @@ dot              # list commands
 dot apply        # apply dotfiles (+ rebuild if nix/ changed)
 dot rebuild      # force a nix-darwin rebuild
 dot check        # build the system without activating
+dot test         # test Pi's permission gate and plan-mode filter
 dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, rebuild, upgrade casks, reconcile Pi packages
 dot upgrade-casks # also upgrade self-updating apps (skipped by update)
 dot rollback     # previous system generation
@@ -91,8 +93,10 @@ without any install step. There's no build: Pi loads `.ts` files directly.
 - **Only import what Pi provides:** `@earendil-works/pi-coding-agent`,
   `@earendil-works/pi-ai`, `@earendil-works/pi-tui`, `typebox`, and Node
   built-ins. Another npm package would need a `node_modules` folder, which
-  doesn't belong in this repo. If a tool outgrows that, or needs its own
-  tests and CI, move it to its own repo and list it as a package.
+  doesn't belong in this repo. If a tool outgrows that, move it to its own
+  repo and list it as a package.
+- **Changing the permission gate or plan-mode filter:** add cases to `tests/`
+  and run `dot test`. CI runs it too. Tests use only Node built-ins.
 - **Deleting a tool from the repo doesn't delete it from `~`.** chezmoi
   leaves files it no longer manages. Add the target path (for example
   `.pi/agent/extensions/<name>.ts`) to `.chezmoiremove` so every Mac

@@ -18,6 +18,10 @@ rebuild:
 check:
     darwin-rebuild build --flake {{flake}}#{{host}}
 
+# Test Pi's permission gate and plan-mode filter (commands are only parsed, never run)
+test:
+    cd {{justfile_directory()}} && node --test --test-reporter=dot tests/*.test.ts
+
 # Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), rebuild and upgrade casks, then reconcile Pi packages
 # (pins never move here: run `dot pi-outdated` and review bumps with the pi-package-review skill)
 update:
