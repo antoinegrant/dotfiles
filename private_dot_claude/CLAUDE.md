@@ -38,7 +38,8 @@ project's own CLAUDE.md or AGENTS.md, not here.
 - Multi-file, risky or unclear tasks: explore, then propose a plan before editing.
 - Keep changes focused; don't refactor or reformat what I didn't ask about.
 - Verify your work with the project's own tests, build or linter, and report
-  real results. If you couldn't verify something, say so.
+  real results. If you couldn't verify something, say so. A test you add must
+  fail first (for a bug: a reproduction test before the fix), or it may check nothing.
 - Ask before adding a dependency or making an irreversible change.
 - Pi tools, extensions, skills and packages: before writing, editing or
   choosing one, read the relevant Pi docs and examples (paths in Pi's system
