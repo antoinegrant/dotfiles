@@ -1,0 +1,5 @@
+# Global gitignore (git reads ~/.config/git/ignore by default).
+
+# Pi plan mode's temporary plan files (private_dot_pi/agent/extensions/plan-mode.ts):
+# kept through implementation, then deleted; never committed.
+PLAN-*.md

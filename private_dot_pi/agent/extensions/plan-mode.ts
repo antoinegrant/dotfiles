@@ -4,8 +4,10 @@
  * - /plan, Ctrl+Alt+P or `pi --plan` toggles plan mode (status bar: ⏸ plan).
  * - While planning, edit/write only reach the plan file and bash is limited to read-only
  *   commands (a guardrail, not a sandbox; the permission check is a separate, later step).
- * - The plan file is PLAN-<short-title>.md at the git root, else in ~/Development. One plan at
- *   a time: starting a new plan deletes the previous plan file, only if plan mode created it.
+ * - The plan file is PLAN-<short-title>.md at the git root, else in ~/Development (ignored by
+ *   git globally). It stays through implementation: on approval Pi is told to delete it once
+ *   the work is done and verified. Fallback: starting a new plan deletes the previous plan
+ *   file, only if plan mode created it.
  * - submit_plan opens `plannotator-tui <plan> --gate` in Pi's terminal. Approve → plan mode
  *   off, Pi waits for "go". Send notes → Pi revises and resubmits. Quit → Pi asks.
  *
@@ -240,7 +242,8 @@ export default function planMode(pi: ExtensionAPI): void {
 							type: "text",
 							text:
 								`The user approved the plan (${file}). Plan mode is off and full tool access is back.\n` +
-								"Do NOT start implementing: end your turn now and wait for the user to say go." +
+								"Do NOT start implementing: end your turn now and wait for the user to say go.\n" +
+								`Keep the plan file during implementation. Once every step is done and verified, delete it (${file}) and say so.` +
 								(notes ? `\n\nNotes that came with the approval, for implementation:\n${notes}` : ""),
 						},
 					],
