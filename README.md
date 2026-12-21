@@ -14,6 +14,7 @@ One repo, one command, whole Mac.
 | Dotfiles (`~/.zshrc`, `~/.config/*`, …) | chezmoi | repo root (`dot_*`, `private_dot_*`) |
 | Your own Pi extensions, skills, prompts, themes | chezmoi → `~/.pi/agent/` | `private_dot_pi/agent/` (see [Pi tools](#pi-tools)) |
 | Third-party Pi packages | chezmoi modify template | `private_dot_pi/agent/modify_settings.json` |
+| Plan review in the terminal (plannotator-tui) | Nix (pinned release) | `nix/pkgs/plannotator-tui.nix` (see [Plan mode](#plan-mode)) |
 | Per-machine differences | chezmoi templates + prompts | `.chezmoi.toml.tmpl` |
 | Secrets | 1Password `op://` references, never values | see [Credentials](#credentials) |
 | Global agent rules (Claude Code + Pi) | chezmoi | `private_dot_claude/CLAUDE.md`, linked to `~/.pi/agent/AGENTS.md` |
@@ -103,6 +104,22 @@ without any install step. There's no build: Pi loads `.ts` files directly.
   `pi-package-review` skill. `dot pi-outdated` lists pins with a newer
   version; ask the agent to review and bump them. Don't use `pi install`:
   `chezmoi apply` resets `packages`.
+
+### Plan mode
+
+`/plan`, `Ctrl+Alt+P` or `pi --plan` turns it on (`private_dot_pi/agent/extensions/plan-mode.ts`).
+While planning, Pi can only read and write its plan file, `PLAN-<title>.md` at the git root (else
+`~/Development`). Plan files are ignored by git everywhere (`dot_config/git/ignore`).
+
+- When the plan is ready, it opens in [plannotator-tui](https://github.com/plannotator/plannotator-tui)
+  in Pi's terminal: select text, `c` to comment, `E` to send notes back (Pi revises and reopens),
+  `A` to approve.
+- After approval Pi waits for you to say go, and deletes the plan file once the work is done.
+- **Bumping plannotator-tui:** change the version and hash in `nix/pkgs/plannotator-tui.nix` (hash
+  from the release's `SHA256SUMS`), and copy `plannotator-tui.ts` from the same release tag into
+  `private_dot_pi/agent/extensions/`. The two must match.
+
+Why this setup: research topic `2026-12-pi-plan-review-tui` in `~/Development/research`.
 
 ## Credentials
 
