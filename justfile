@@ -18,7 +18,7 @@ rebuild:
 check:
     darwin-rebuild build --flake {{flake}}#{{host}}
 
-# Test Pi's permission gate and plan-mode filter (commands are only parsed, never run)
+# Test Pi's permission gate, plan-mode filter and /learn's commit check
 test:
     cd {{justfile_directory()}} && node --test --test-reporter=dot tests/*.test.ts
 

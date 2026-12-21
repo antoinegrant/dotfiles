@@ -25,9 +25,10 @@ const STATE = path.resolve(home(process.env.LEARN_STATE || cfg.stateFile));
 const UA = "pi-learn/1.0 (personal feed reader)";
 const MAX_TEXT = 30000;
 
-// Edits may only touch Markdown, and never these.
-const BLOCKED = [/(^|\/)auth\.json$/, /(^|\/)settings\.json$/, /(^|\/)models\.json$/, /(^|\/)mcp\.json$/,
-  /(^|\/)skills\/learn\//, /(^|\/)prompts\/learn\.md$/, /(^|\/)extensions\//, /(^|\/)\.git/];
+// The only files a run may edit (same list as SKILL.md). They must already exist: a new skill or prompt
+// is a suggestion, not an edit. Tests: tests/learn.test.ts in the dotfiles repo.
+const EDITABLE = [/^private_dot_claude\/CLAUDE\.md$/, /^private_dot_claude\/skills\/[^/]+\/SKILL\.md$/,
+  /^private_dot_pi\/agent\/skills\/(?!learn\/)[^/]+\/SKILL\.md$/, /^private_dot_pi\/agent\/prompts\/(?!learn\.md$)[^/]+\.md$/];
 
 const die = (msg) => { console.error(`learn: ${msg}`); process.exit(1); };
 const loadState = () => fs.existsSync(STATE)
@@ -169,12 +170,15 @@ function finish() {
   const st = loadState();
   const result = { branch: null, files: [], seen: st.pending?.length || 0 };
   if (st.branch) {
+    if (git(["rev-list", `${BASE}..HEAD`], WORKTREE)) die(`refusing to commit: ${st.branch} already has a commit that 'finish' didn't make or check. Tell the user.`);
     git(["add", "-A"], WORKTREE);
-    const files = git(["diff", "--cached", "--name-only"], WORKTREE).split("\n").filter(Boolean);
-    const bad = files.filter((f) => !f.endsWith(".md") || BLOCKED.some((re) => re.test(f)));
+    // "M<NUL>path<NUL>..." with M = edited in place. Not M: added, deleted, or replaced by a link. A move is a delete + an add.
+    const fields = git(["diff", "--cached", "--name-status", "--no-renames", "-z"], WORKTREE).split("\0").filter(Boolean);
+    const files = [], bad = [];
+    for (let i = 0; i < fields.length; i += 2) (fields[i] === "M" && EDITABLE.some((re) => re.test(fields[i + 1])) ? files : bad).push(fields[i + 1]);
     if (bad.length) {
       git(["reset", "-q"], WORKTREE);
-      die(`refusing to commit: only Markdown config may change, and not these files: ${bad.join(", ")}. Undo those edits in ${WORKTREE} and run 'finish' again.`);
+      die(`refusing to commit: only existing rules, skills and prompts may be edited, not ${bad.join(", ")}. Undo those changes in ${WORKTREE} and run 'finish' again.`);
     }
     if (files.length) {
       const msg = fs.readFileSync(0, "utf8").trim() || "learn: proposed config edits";

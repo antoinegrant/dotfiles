@@ -51,7 +51,7 @@ dot              # list commands
 dot apply        # apply dotfiles (+ rebuild if nix/ changed)
 dot rebuild      # force a nix-darwin rebuild
 dot check        # build the system without activating
-dot test         # test Pi's permission gate and plan-mode filter
+dot test         # test Pi's permission gate, plan-mode filter and /learn's commit check
 dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, rebuild, upgrade casks, reconcile Pi packages
 dot upgrade-casks # also upgrade self-updating apps (skipped by update)
 dot rollback     # previous system generation
@@ -96,7 +96,7 @@ without any install step. There's no build: Pi loads `.ts` files directly.
   built-ins. Another npm package would need a `node_modules` folder, which
   doesn't belong in this repo. If a tool outgrows that, move it to its own
   repo and list it as a package.
-- **Changing the permission gate or plan-mode filter:** add cases to `tests/`
+- **Changing the permission gate, plan-mode filter or `/learn`:** add cases to `tests/`
   and run `dot test`. CI runs it too. Tests use only Node built-ins.
 - **Deleting a tool from the repo doesn't delete it from `~`.** chezmoi
   leaves files it no longer manages. Add the target path (for example
