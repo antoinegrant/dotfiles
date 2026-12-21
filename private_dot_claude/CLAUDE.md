@@ -40,6 +40,9 @@ project's own CLAUDE.md or AGENTS.md, not here.
 - Verify your work with the project's own tests, build or linter, and report
   real results. If you couldn't verify something, say so. A test you add must
   fail first (for a bug: a reproduction test before the fix), or it may check nothing.
+  Take its expected values from the requirement, not from what the code returns. When an
+  existing test fails, say whether the test or the code is wrong before changing either;
+  never loosen, skip or delete a test to get a pass without asking me.
 - Ask before adding a dependency or making an irreversible change.
 - Pi tools, extensions, skills and packages: before writing, editing or
   choosing one, read the relevant Pi docs and examples (paths in Pi's system
@@ -80,6 +83,7 @@ undo your change, or repeat an instruction):
    Write it into the right file, then tell me in one line what you added.
    - True everywhere → this file. True for one project → that project's CLAUDE.md.
    - After promoting it, delete its line there so the two don't drift.
+   - If a test, linter or hook (Pi: an extension) could catch it, propose that too: a rule can be skipped.
 
 **System changes.** When something these rules describe changes (a tool is
 added or removed, the dotfiles layout or a workflow changes, or I state a new
