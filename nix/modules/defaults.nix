@@ -39,7 +39,7 @@
       AppleInterfaceStyleSwitchesAutomatically = true;
       AppleShowScrollBars = "WhenScrolling";
       # Key repeat: values are in ~16.7 ms units (1/60 s), LOWER = FASTER.
-      # Takes effect after logging out and back in.
+      # Applied live by `dot apply` (activateSettings -u in postActivation below); log out only if an app keeps the old speed.
       # KeyRepeat (interval between repeats while held):
       #   1 = 17 ms (below UI) | 2 = 33 ms (UI fastest) | 3 = 50 ms | 6 = 100 ms | 120 = 2 s (UI slowest)
       KeyRepeat = 3;
