@@ -9,6 +9,7 @@
     { "name": "Armin Ronacher", "type": "feed", "url": "https://lucumr.pocoo.org/feed.atom" },
     { "name": "Martin Fowler", "type": "feed", "url": "https://martinfowler.com/feed.atom" },
     { "name": "Anthropic Engineering", "type": "page", "url": "https://www.anthropic.com/engineering", "linkPattern": "^/research/(?!team/)[a-z0-9-]+$" },
-    { "name": "Claude Code changelog", "type": "changelog", "url": "https://code.claude.com/docs/en/changelog.md" }
+    { "name": "Claude Code changelog", "type": "changelog", "url": "https://code.claude.com/docs/en/changelog.md" },
+    { "name": "Pi changelog", "type": "pi-changelog", "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/CHANGELOG.md" }
   ]
 }

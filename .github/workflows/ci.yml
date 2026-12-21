@@ -20,7 +20,7 @@ jobs:
 
       - uses: DeterminateSystems/determinate-nix-action@v3
 
-      # Pi's permission gate, plan-mode filter and /learn's commit check. First, because it takes seconds.
+      # Pi's permission gate, plan-mode filter and /learn's helper. First, because it takes seconds.
       - name: dot test
         run: nix shell nixpkgs#nodejs_22 nixpkgs#just --command just test
 

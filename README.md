@@ -52,7 +52,7 @@ dot              # list commands
 dot apply        # apply dotfiles (+ rebuild if nix/ changed)
 dot rebuild      # force a nix-darwin rebuild
 dot check        # build the system without activating
-dot test         # test Pi's permission gate, plan-mode filter and /learn's commit check
+dot test         # test Pi's permission gate, plan-mode filter and /learn's helper
 dot update       # bump nixpkgs, nix-darwin, Homebrew + taps, rebuild, upgrade casks, reconcile Pi packages
 dot upgrade-casks # also upgrade self-updating apps (skipped by update)
 dot rollback     # previous system generation
