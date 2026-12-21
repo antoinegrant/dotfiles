@@ -15,5 +15,7 @@
   then `ssh-keygen -p -f ~/.ssh/id_ed25519_github` (set a passphrase) and `/usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github`.
 - [ ] Privacy & Security permissions:
   - [ ] Screen Recording: whatever asks first
+- [ ] Time Machine: connect a disk and choose it in System Settings → General → Time Machine. Git doesn't cover everything:
+  `~/.config/agents/corrections.md`, Claude Code's memories and Pi's sessions exist only on the Mac. (Still to do on the Mac mini, noted 2026-12-21.)
 - [ ] Log out and back in once, so the keyboard and trackpad settings apply.
 - [ ] Sign in to VS Code Settings Sync (it handles extensions and settings).
