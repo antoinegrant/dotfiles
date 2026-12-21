@@ -10,16 +10,16 @@ import * as path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-const SCRIPT = fileURLToPath(new URL("../private_dot_pi/agent/skills/learn/scripts/learn.mjs", import.meta.url));
+const SCRIPT = fileURLToPath(new URL("../private_dot_claude/skills/learn/scripts/learn.mjs", import.meta.url));
 const RULES = "private_dot_claude/CLAUDE.md";
 const SKILL = "private_dot_claude/skills/research/SKILL.md";
 const PI_SKILL = "private_dot_pi/agent/skills/other/SKILL.md";
 const PROMPT = "private_dot_pi/agent/prompts/review.md";
 const FILES = [RULES, SKILL, PI_SKILL, PROMPT, "README.md", "MANUAL.md", "justfile", "private_dot_claude/skills/research/notes.md",
-	"private_dot_pi/agent/skills/learn/SKILL.md", "private_dot_pi/agent/prompts/learn.md", "private_dot_pi/agent/extensions/gate.ts"];
+	"private_dot_claude/skills/learn/SKILL.md", "private_dot_pi/agent/prompts/learn.md", "private_dot_pi/agent/extensions/gate.ts"];
 
 /** Opens a learn run, lets `edit` change the worktree, then runs `finish`. */
-function finish(edit: (worktree: string, git: (...args: string[]) => string) => void) {
+function finish(edit: (worktree: string, git: (...args: string[]) => string, run: (command: string) => { stdout: string }) => void) {
 	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "learn-test-"));
 	try {
 		const repo = path.join(dir, "repo"), worktree = path.join(dir, "worktree"), state = path.join(dir, "state.json");
@@ -27,7 +27,7 @@ function finish(edit: (worktree: string, git: (...args: string[]) => string) => 
 		const gitIn = (cwd: string) => (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd, env, encoding: "utf8", stdio: "pipe" }).trim();
 		for (const file of FILES) {
 			fs.mkdirSync(path.dirname(path.join(repo, file)), { recursive: true });
-			fs.writeFileSync(path.join(repo, file), `# ${file}\nIts own text, so git can't mistake one file for another.\n`);
+			fs.writeFileSync(path.join(repo, file), `---\ndescription: About ${file}\n---\nIts own text, so git can't mistake one file for another.\n`);
 		}
 		const git = gitIn(repo);
 		git("init", "-q", "-b", "main");
@@ -35,11 +35,12 @@ function finish(edit: (worktree: string, git: (...args: string[]) => string) => 
 		git("commit", "-q", "-m", "start");
 		fs.writeFileSync(state, JSON.stringify({ lastRun: null, seen: {}, pending: [{ url: "https://example.com/post" }], branch: null }));
 		const run = (command: string) => spawnSync(process.execPath, [SCRIPT, command], { env, input: "learn: test\n", encoding: "utf8" });
-		assert.equal(run("branch").status, 0);
-		edit(worktree, gitIn(worktree));
+		const opened = run("branch");
+		assert.equal(opened.status, 0, opened.stderr);
+		edit(worktree, gitIn(worktree), run);
 		const { status, stderr } = run("finish");
 		const committed = git("log", "--all", "--not", "main", "--name-only", "--format=").split("\n").filter(Boolean);
-		return { status, stderr, committed, worktreeKept: fs.existsSync(worktree) };
+		return { status, stderr, committed, editable: JSON.parse(opened.stdout).editable, worktreeKept: fs.existsSync(worktree) };
 	} finally {
 		fs.rmSync(dir, { recursive: true, force: true });
 	}
@@ -59,12 +60,24 @@ test("finishes without a commit when nothing changed", () => {
 	assert.deepEqual(committed, []);
 });
 
+test("branch lists the files that may be edited, with their descriptions", () => {
+	const { editable } = finish(() => {});
+	assert.deepEqual(editable.map((e: { file: string }) => e.file).sort(), [RULES, SKILL, PI_SKILL, PROMPT].sort());
+	assert.equal(editable.find((e: { file: string }) => e.file === SKILL).description, `About ${SKILL}`);
+});
+
+test("diff shows the edits so far", () => {
+	let shown = "";
+	finish((worktree, _git, run) => { append(RULES)(worktree); shown = run("diff").stdout; });
+	assert.match(shown, /^\+One more line\.$/m);
+});
+
 const REFUSED: [string, (worktree: string, git: (...args: string[]) => string) => void][] = [
 	["README.md", append("README.md")],
 	["MANUAL.md", append("MANUAL.md")],
 	["an allowed file together with README.md", append(RULES, "README.md")],
 	["another Markdown file in a skill folder", append("private_dot_claude/skills/research/notes.md")],
-	["the learn skill itself", append("private_dot_pi/agent/skills/learn/SKILL.md")],
+	["the learn skill itself", append("private_dot_claude/skills/learn/SKILL.md")],
 	["the learn prompt", append("private_dot_pi/agent/prompts/learn.md")],
 	["an extension", append("private_dot_pi/agent/extensions/gate.ts")],
 	["the justfile", append("justfile")],

@@ -3,3 +3,5 @@
 # Plannotator browser extension config (replaced by plannotator-tui, 2026-12-20)
 .pi/agent/plannotator.json
 .plannotator/config.json
+# Moved to .claude/skills/learn, which Claude Code and Pi both load (2026-12-21)
+.pi/agent/skills/learn

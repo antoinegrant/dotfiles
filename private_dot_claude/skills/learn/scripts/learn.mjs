@@ -3,7 +3,8 @@
 //
 //   scan [--days N]   list new posts from feeds.json since the last run
 //   read <url>        print one scanned post as plain text, marked as untrusted
-//   branch            make a git worktree on a new learn/YYYY-MM-DD branch
+//   branch            make a git worktree on a new learn/YYYY-MM-DD branch, list the files that may be edited
+//   diff              show the edits so far
 //   finish            check and commit the edits (message on stdin), remove the
 //                     worktree, mark this run's posts as seen
 //
@@ -27,8 +28,8 @@ const MAX_TEXT = 30000;
 
 // The only files a run may edit (same list as SKILL.md). They must already exist: a new skill or prompt
 // is a suggestion, not an edit. Tests: tests/learn.test.ts in the dotfiles repo.
-const EDITABLE = [/^private_dot_claude\/CLAUDE\.md$/, /^private_dot_claude\/skills\/[^/]+\/SKILL\.md$/,
-  /^private_dot_pi\/agent\/skills\/(?!learn\/)[^/]+\/SKILL\.md$/, /^private_dot_pi\/agent\/prompts\/(?!learn\.md$)[^/]+\.md$/];
+const EDITABLE = [/^private_dot_claude\/CLAUDE\.md$/, /^private_dot_claude\/skills\/(?!learn\/)[^/]+\/SKILL\.md$/,
+  /^private_dot_pi\/agent\/skills\/[^/]+\/SKILL\.md$/, /^private_dot_pi\/agent\/prompts\/(?!learn\.md$)[^/]+\.md$/];
 
 const die = (msg) => { console.error(`learn: ${msg}`); process.exit(1); };
 const loadState = () => fs.existsSync(STATE)
@@ -152,7 +153,7 @@ async function read(url) {
 function branch() {
   const st = loadState();
   if (!st.pending?.length) die("nothing scanned. Run 'scan' first.");
-  if (st.branch) { console.log(JSON.stringify({ branch: st.branch, worktree: WORKTREE })); return; }
+  if (st.branch) { printBranch(st.branch); return; }
   try { git(["rev-parse", "--git-dir"]); } catch { die(`${REPO} is not a git repository.`); }
   const tracked = git(["ls-files"]).split("\n");
   const leaks = tracked.filter((f) => /(^|\/)auth\.json$/.test(f));
@@ -163,7 +164,18 @@ function branch() {
   if (fs.existsSync(WORKTREE)) die(`${WORKTREE} already exists. Remove it, or run 'git worktree prune' in the repo.`);
   git(["worktree", "add", "-b", name, WORKTREE, BASE]);
   st.branch = name; saveState(st);
-  console.log(JSON.stringify({ branch: name, worktree: WORKTREE, note: "Edit files only under this worktree path." }));
+  printBranch(name);
+}
+
+function printBranch(name) {
+  const editable = git(["ls-files"], WORKTREE).split("\n").filter((f) => EDITABLE.some((re) => re.test(f)))
+    .map((file) => ({ file, description: (fs.readFileSync(path.join(WORKTREE, file), "utf8").match(/^description: *(.*)$/m) || [])[1] }));
+  console.log(JSON.stringify({ branch: name, worktree: WORKTREE, note: "Edit only these files, under this worktree path.", editable }, null, 2));
+}
+
+function diff() {
+  if (!loadState().branch) die("no run is open. Run 'branch' first.");
+  console.log(git(["diff", "HEAD"], WORKTREE) || "No edits yet.");
 }
 
 function finish() {
@@ -204,5 +216,6 @@ const [cmd, ...args] = process.argv.slice(2);
 if (cmd === "scan") await scan(args);
 else if (cmd === "read") await read(args[0]);
 else if (cmd === "branch") branch();
+else if (cmd === "diff") diff();
 else if (cmd === "finish") finish();
-else die("usage: learn.mjs scan [--days N] | read <url> | branch | finish  (commit message on stdin)");
+else die("usage: learn.mjs scan [--days N] | read <url> | branch | diff | finish  (commit message on stdin)");
