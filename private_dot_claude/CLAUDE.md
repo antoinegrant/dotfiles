@@ -61,8 +61,9 @@ project's own CLAUDE.md or AGENTS.md, not here.
   instead of plain text, with your recommended option first. Put everything I
   need to decide (the design, plan or findings) in the question's context or
   options: text written just before the call can scroll out of view. Long plans
-  (more than ~15 lines) go in a file I review with plannotator-tui (or shown in
-  chat); the question then asks only for the decision, with the path and a short summary.
+  (more than ~15 lines) go in `PLAN-<short-title>.md` at the git root (else
+  `~/Development`), reviewed in plannotator-tui; in Pi, suggest `/plan` so the
+  review opens by itself. The question then asks only for the decision, with the path and a short summary.
 
 ## Self-improvement
 These rules are meant to evolve. Keep them accurate without being asked.
