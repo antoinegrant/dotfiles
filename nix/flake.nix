@@ -47,7 +47,11 @@
     in
     {
       darwinConfigurations = {
-        "antoinegrant-mac-mini" = mkHost { hostname = "antoinegrant-mac-mini"; user = "antoinegrant"; };
+        "antoinegrant-mac-mini" = mkHost {
+          hostname = "antoinegrant-mac-mini";
+          user = "antoinegrant";
+          extraModules = [ ./profiles/mac-mini.nix ];
+        };
 
         "antoinegrant-macbook-air" = mkHost {
           hostname = "antoinegrant-macbook-air";
