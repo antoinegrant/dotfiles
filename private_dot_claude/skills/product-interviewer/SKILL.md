@@ -61,7 +61,7 @@ Mark quick decisions the user wants to revisit as "for now, to revisit after rea
 - V1 answers one question, and the end goal is written down as out of scope.
 - The product doc exists, and the open questions that block engineering are listed.
 
-Then hand off: the next stage takes the doc and breaks it into tasks.
+Then hand off: the `architect` skill takes the doc, decides the architecture and breaks it into tasks.
 
 ## Example
 
