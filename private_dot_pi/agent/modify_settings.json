@@ -21,6 +21,8 @@
 {{- $packages = append $packages "npm:pi-ask-user@0.17.2" -}}
 {{- /* Web UI design skill (frontend-design, 1 skill + 3 references). Reviewed 0.1.6 (1,086 lines): instructions only, no scripts or dependencies, tarball matches release commit 5a65501f; style rules push bold design, so state "clean, minimal" in briefs. */ -}}
 {{- $packages = append $packages "npm:@firstpick/pi-skill-frontend-design@0.1.6" -}}
+{{- /* subagent tool: delegate to isolated child Pi processes (used for the fresh-eyes `review` agent in agents/review.md). Reviewed 5.0.0 (4.3k lines TS/JS, no dependencies): spawns child `pi` with your full env, no network, no eval, tarball matches tag v5.0.0 (063d5c1); first run writes a starter explore.md into ~/.pi/agent/agents if no agent exists, project agents need trust; children are headless, check permission-gate applies. */ -}}
+{{- $packages = append $packages "npm:@mjakl/pi-subagent@5.0.0" -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
 
 {{- /* Pi doesn't look in ~/.claude/skills/ by default (docs/skills.md lists ~/.pi/agent/skills and ~/.agents/skills), */ -}}
