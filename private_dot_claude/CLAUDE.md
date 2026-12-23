@@ -26,10 +26,12 @@ project's own CLAUDE.md or AGENTS.md, not here.
   dialog I approve). Running darwin-rebuild itself as root fails git's ownership check.
 - All code projects live in ~/Development/Projects/<name>. Create, clone and
   scaffold new projects there, never directly in ~ or elsewhere.
-- ~/Development/research is not a project but dev-workflow tooling (`/research`):
-  conventions and templates for all research. A project's research and decisions go
-  in that project's `research/` folder; the hub's own topics are only for subjects
-  with no project yet (or never).
+- ~/Development/research is dev-workflow tooling (`/research`), not a project. A project's
+  research and decisions go in its own `research/` folder; the hub's topics are only for
+  subjects with no project yet.
+- Telegram bot (Projects/telegram-bot, see its README): a daemon that runs my phone prompts
+  through `claude -p` / Pi RPC in my projects. No tty, approvals refused, uncommitted changes
+  block it. When a prompt comes from it, commit your changes and keep replies short.
 - Secrets live in 1Password. Never commit them or print them in output.
 
 ## How to work
