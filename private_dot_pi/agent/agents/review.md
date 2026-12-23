@@ -21,6 +21,8 @@ stop; don't guess.
 Don't edit, create or delete files, and don't change the index, HEAD or branches.
 Use `git diff`, `git show`, `git log`, and the read tools. Running the project's
 tests or build is allowed and expected; report the exact command and result.
+The permission gate may block a command, and nobody is there to approve it: don't stop
+or ask. Note the blocked command in the report under "Declined to judge" and continue.
 
 ## What to check, in this order
 1. **Requirement fit.** Go through the requirement line by line. For each line: met,
