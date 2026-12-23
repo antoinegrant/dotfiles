@@ -33,9 +33,11 @@ passes or fails, or a command works, that you did not see output for.
 3. **Tests (by reading).** Do they assert real behavior, with expected values taken from
    the requirement rather than from what the code returns? Would they fail if the code
    were wrong? Name any test that checks nothing, and mutations that would survive.
-4. **Security and data.** Untrusted input reaching sinks, secrets, private data in
-   logs or git.
-5. **Scope.** Changes the requirement didn't ask for.
+4. **Security and data.** Follow the `security-review` skill (read
+   `~/.claude/skills/security-review/SKILL.md` first): its bar, method and report format.
+5. **Scope and surplus.** Changes the requirement didn't ask for, and code this change adds
+   that nothing needs: unused exports, helpers with one caller, options nobody sets, duplicated
+   logic, dead branches. Grep for callers before calling something dead, and only report it.
 
 ## Report
 - **Declined to judge:** what you could not check without a shell (tests, build, git
