@@ -1,6 +1,7 @@
 ---
 name: review
 description: Fresh-eyes review of a finished change against its requirement or task file. Give it the requirement (file path or text), a short description, and the git range. Read-only; reports findings, never edits.
+model: anthropic/claude-sonnet-5-5
 thinking: high
 tools: read,bash,grep,find,ls
 inactivityTimeout: 600
