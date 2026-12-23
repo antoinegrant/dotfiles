@@ -7,4 +7,9 @@
   homebrew.casks = [
     "brave-browser"
   ];
+
+  # Placed just before System Settings (see ../modules/defaults.nix).
+  dockExtraApps = [
+    "/System/Applications/Utilities/Screen Sharing.app"
+  ];
 }
