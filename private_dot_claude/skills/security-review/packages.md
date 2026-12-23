@@ -1,9 +1,7 @@
----
-name: pi-package-review
-description: Security review of a third-party Pi package (npm extension, skill, theme) before adding it or moving its pinned version. Use when choosing a package from search_pi_packages, before adding npm:NAME@VERSION to modify_settings.json, when `dot pi-outdated` lists a newer version, or when asked to audit or update a Pi package.
----
+# Reviewing a third-party package or skill
 
-# Pi package review
+Used from the `security-review` skill (section "Third-party code"). Moved here from the former
+`pi-package-review` skill, unchanged apart from the heading and the frontmatter.
 
 Pi packages run with my full user permissions, and their skills can tell the model to run
 programs (Pi docs, `docs/packages.md`). Every package is pinned to an exact version that has

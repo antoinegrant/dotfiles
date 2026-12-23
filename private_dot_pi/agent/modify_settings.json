@@ -12,7 +12,7 @@
 
 {{- /* Pi packages: always pinned to a reviewed version, npm:<name>@<x.y.z> (or git:<host>/<repo>@<commit>). */ -}}
 {{- /* Packages run with full user permissions, so review every new package and every version bump with the */ -}}
-{{- /* pi-package-review skill first. `dot pi-outdated` lists pins with a newer version on npm. */ -}}
+{{- /* security-review skill first. `dot pi-outdated` lists pins with a newer version on npm. */ -}}
 {{- /* Third-party only: your own extensions and skills live in this repo under private_dot_pi/agent/. */ -}}
 {{- $packages := list -}}
 {{- /* Grey next-prompt suggestion after each reply; Tab takes it. Reviewed 0.1.6 (104 lines), see research/topics/2026-12-pi-prompt-suggestions. */ -}}
