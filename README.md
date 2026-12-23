@@ -159,8 +159,8 @@ Personal is only for things that aren't about development.
   ```
 
 - **GitHub SSH key** (push and commit signing) is a file,
-  `~/.ssh/id_ed25519_github`, copied from 1Password's "GitHub SSH" item (kept as
-  the backup). Its passphrase is in the macOS Keychain, the macOS ssh-agent
+  `~/.ssh/id_ed25519_github`, one per Mac (the Mac mini's was copied from
+  1Password's "GitHub SSH" item, kept as the backup; the MacBook Air's was generated on it). Its passphrase is in the macOS Keychain, the macOS ssh-agent
   serves it, and `~/.zshrc` reloads it at login, so there are no 1Password
   prompts. Setup on a new Mac is in `MANUAL.md`.
 

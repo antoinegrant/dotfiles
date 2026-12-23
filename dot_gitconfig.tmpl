@@ -1,10 +1,15 @@
 [user]
 	name = {{ .name }}
 	email = {{ .email }}
-	# Commit signing with ~/.ssh/id_ed25519_github through the macOS ssh-agent (key copied
-	# from 1Password's "GitHub SSH" item). Public key, so it's safe to commit; also
-	# registered on GitHub as a signing key so commits show as Verified.
+	# Commit signing with ~/.ssh/id_ed25519_github through the macOS ssh-agent. Public keys,
+	# so safe to commit; both are registered on GitHub as signing keys so commits show as
+	# Verified. The Mac mini's key was copied from 1Password's "GitHub SSH" item; the
+	# MacBook Air has its own key, generated on it.
+{{- if eq .hostname "antoinegrant-macbook-air" }}
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExPbfd4YGRdO5oPqzkCwy8nXXxdgl+6fgDIUNKS9lGV
+{{- else }}
 	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILZnUIJAtUXjnFlSaubCrgjl+JCS4sBNGhYZn27MBQUW
+{{- end }}
 
 [gpg]
 	format = ssh

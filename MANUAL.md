@@ -10,9 +10,10 @@
 - [ ] 1Password: sign in, then Settings → Developer → turn on **CLI integration** (Pi's API key and the GitHub SSH key steps use `op`).
 - [ ] Pi's Anthropic key: copy it from 1Password to the Keychain with the command in README.md, under Credentials.
 - [ ] `gh auth login`
-- [ ] GitHub SSH key (push and commit signing): copy it from 1Password and store its passphrase in the Keychain:
-  `op read "op://Development/GitHub SSH/private key?ssh-format=openssh" > ~/.ssh/id_ed25519_github && chmod 600 ~/.ssh/id_ed25519_github`,
-  then `ssh-keygen -p -f ~/.ssh/id_ed25519_github` (set a passphrase) and `/usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github`.
+- [ ] GitHub SSH key (push and commit signing): generate one per Mac, then register it on GitHub as authentication and signing keys:
+  `ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_github -C <hostname>` (set a passphrase), `/usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github`,
+  `gh ssh-key add ~/.ssh/id_ed25519_github.pub --title <hostname> --type authentication` and again with `--type signing`.
+  Then add the public key to `private_dot_ssh/allowed_signers.tmpl` and `dot_gitconfig.tmpl` (signingkey, per host).
 - [ ] Privacy & Security permissions:
   - [ ] Screen Recording: whatever asks first
 - [ ] Time Machine: connect a disk and choose it in System Settings → General → Time Machine. Git doesn't cover everything:
