@@ -6,10 +6,21 @@
 
   homebrew.casks = [
     "brave-browser"
+    "whatsapp"
   ];
 
-  # Placed just before System Settings (see ../modules/defaults.nix).
-  dockExtraApps = [
+  system.defaults.dock.persistent-apps = [
+    "/System/Applications/Mail.app"
+    "/System/Applications/Calendar.app"
+    "/System/Applications/Messages.app"
+    "/Applications/WhatsApp.app"
+    "/Applications/Safari.app"
+    "/Applications/Ghostty.app"
+    "/Applications/Visual Studio Code.app"
+    "/Applications/Obsidian.app"
+    "/Applications/Claude.app"
+    "/Applications/Claude Duet.app" # manual install, no cask
     "/System/Applications/Utilities/Screen Sharing.app"
+    "/System/Applications/System Settings.app"
   ];
 }
