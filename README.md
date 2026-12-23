@@ -107,7 +107,7 @@ without any install step. There's no build: Pi loads `.ts` files directly.
   `private_dot_pi/agent/modify_settings.json`, pinned as
   `npm:<name>@<version>`. Packages run with your full permissions, so each
   new package and each version bump is reviewed first with the
-  `pi-package-review` skill. `dot pi-outdated` lists pins with a newer
+  `security-review` skill. `dot pi-outdated` lists pins with a newer
   version; ask the agent to review and bump them. Don't use `pi install`:
   `chezmoi apply` resets `packages`.
 

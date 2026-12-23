@@ -120,7 +120,7 @@ const searchPiPackagesTool = defineTool({
 	promptSnippet: "Search the pi.dev package catalog (npm packages tagged pi-package) by keywords.",
 	promptGuidelines: [
 		"Use search_pi_packages when the user wants to find Pi extensions, skills, prompts, themes or other Pi packages; try one or two broader or narrower queries if the first is weak.",
-		"Never install Pi packages with `pi install`; a chosen package is reviewed with the pi-package-review skill, then added pinned as npm:<name>@<version> to the $packages list in ~/.local/share/chezmoi/private_dot_pi/agent/modify_settings.json. Version bumps get the same review.",
+		"Never install Pi packages with `pi install`; a chosen package is reviewed with the security-review skill, then added pinned as npm:<name>@<version> to the $packages list in ~/.local/share/chezmoi/private_dot_pi/agent/modify_settings.json. Version bumps get the same review.",
 	],
 	parameters: Type.Object({
 		query: Type.String({ description: "Search keywords, for example: web search, git, session." }),

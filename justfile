@@ -27,14 +27,14 @@ test:
     cd {{justfile_directory()}} && node --test --test-reporter=dot tests/*.test.ts
 
 # Bump nixpkgs, nix-darwin, Homebrew + taps (all pinned in flake.lock), rebuild and upgrade casks, then reconcile Pi packages
-# (pins never move here: run `dot pi-outdated` and review bumps with the pi-package-review skill)
+# (pins never move here: run `dot pi-outdated` and review bumps with the security-review skill)
 update:
     nix flake update --flake {{flake}}
     sudo darwin-rebuild switch --flake {{flake}}#{{host}}
     pi update --extensions
     @just pi-outdated
 
-# List pinned Pi packages that have a newer version on npm (bumps need a pi-package-review first)
+# List pinned Pi packages that have a newer version on npm (bumps need a security-review first)
 pi-outdated:
     #!/usr/bin/env bash
     set -euo pipefail
