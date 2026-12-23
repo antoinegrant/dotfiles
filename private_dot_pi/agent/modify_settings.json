@@ -19,6 +19,8 @@
 {{- $packages = append $packages "npm:pi-next-prompt@0.1.6" -}}
 {{- /* ask_user tool with multi-select and search, plus an ask-user skill; complements the local questionnaire.ts. Reviewed 0.17.2 (~3.9k lines): no network calls, runs no commands, reads only its settings in ~/.pi/agent and PI_ASK_USER_* env. */ -}}
 {{- $packages = append $packages "npm:pi-ask-user@0.17.2" -}}
+{{- /* Web UI design skill (frontend-design, 1 skill + 3 references). Reviewed 0.1.6 (1,086 lines): instructions only, no scripts or dependencies, tarball matches release commit 5a65501f; style rules push bold design, so state "clean, minimal" in briefs. */ -}}
+{{- $packages = append $packages "npm:@firstpick/pi-skill-frontend-design@0.1.6" -}}
 {{- $settings = setValueAtPath "packages" $packages $settings -}}
 
 {{- /* Pi doesn't look in ~/.claude/skills/ by default (docs/skills.md lists ~/.pi/agent/skills and ~/.agents/skills), */ -}}
