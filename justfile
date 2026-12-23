@@ -6,6 +6,10 @@ host  := `scutil --get LocalHostName`
 default:
     @just --list
 
+# Show this list of commands (`dot help`; `dot --show <name>` prints a recipe's source)
+help:
+    @just --list
+
 # Apply dotfiles; also rebuilds the system if anything in nix/ changed
 apply:
     chezmoi apply -v --no-pager
