@@ -54,6 +54,9 @@ project's own CLAUDE.md or AGENTS.md, not here.
 
 ## Git
 - Never commit or push unless I ask. Never force-push a shared branch.
+- When I ask you to commit and push, never push to main: use a feature branch and
+  open a PR (`gh pr create`) with the latest changes, and give me the link. If the PR
+  already exists, push to its branch. I merge it. Main is protected on GitHub.
 - Follow the repo's existing commit style; otherwise an imperative subject
   (≤ 72 chars) and a body that explains why.
 
