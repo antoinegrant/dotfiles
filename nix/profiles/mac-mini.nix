@@ -1,5 +1,7 @@
 { ... }:
 {
+  imports = [ ../modules/telegram-bot.nix ];
+
   # Mac mini-only settings. Everything shared lives in ../modules/.
 
   # Always-on box: never sleep the system (the display may still sleep).
