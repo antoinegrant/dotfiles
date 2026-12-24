@@ -5,7 +5,7 @@ Copy to `DESIGN.md` at the git root. Delete guidance lines. Short sentences; eve
 ```md
 # <Product>: design (v1)
 
-Source: PRODUCT.md. Figma: <link>. Frames exported to `design/`.
+Source: PRODUCT.md. Frames: HTML in `design/src/`, PNGs in `design/`.
 
 ## Audience and context
 Who, on what device and width, how often, what they want in the first five seconds.
@@ -41,7 +41,7 @@ Widths designed (default 1440, 390). What reflows, what hides, what stacks.
 Exact words for headings, buttons, empty and error states.
 
 ## Design brief per screen
-One paragraph per screen that someone could build the frames from without asking.
+One paragraph per screen that someone could build the HTML wireframe from without asking.
 
 ## Approval
 | Screen | Approved | Date | Notes |
