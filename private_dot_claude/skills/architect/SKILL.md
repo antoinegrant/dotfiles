@@ -10,6 +10,7 @@ The user owns every decision. You interview, research facts, push back, and writ
 ## Ground rules
 
 - Start from the product doc. If it is missing or has open questions marked "blocks engineering", say so and stop: send the user back to the product-interviewer. Never invent product decisions.
+- If the product has any screen and there is no `DESIGN.md` with approved screens, stop and send the user to the `ui-designer` first. Never build UI tasks from a style line alone.
 - Read the project's CLAUDE.md, README and config first, and follow existing conventions. Don't assume a stack.
 - One decision at a time, most important first. For each, give 2-3 real options with a recommended default and a one-line reason, then let the user decide. Several rounds of concrete questions (use, budget, what "simple" means, what they'd miss) before settling; one generic round is not enough.
 - Research facts (limits, prices, API terms, versions) from authoritative sources and cite them. Never guess. Test an API with a real call when that is cheap.
@@ -19,7 +20,7 @@ The user owns every decision. You interview, research facts, push back, and writ
 
 ## Process
 
-1. **Read** PRODUCT.md, the repo, and any real sample data it mentions. List the rules and numbers the code must implement.
+1. **Read** PRODUCT.md, DESIGN.md and `design/` if they exist, the repo, and any real sample data it mentions. List the rules and numbers the code must implement.
 2. **Shape.** Find the few parts the product is made of (input, core logic, external services, storage, interface). Draw the data flow in a short text diagram.
 3. **Decide**, in this order, skipping what is already settled: where it runs and for whom; language and framework; how data gets in; the core logic's boundaries (keep it pure, no I/O, so rules can be tested against PRODUCT.md); external services and their failure modes; storage; secrets and config; testing approach; how to run and deploy. Each answer goes in ARCHITECTURE.md.
 4. **Risks.** List what could break the plan (rate limits, terms, data quality, unverified facts from the product doc). Plan a spike task first for any risk that could change the design.
@@ -42,8 +43,9 @@ A good task:
 - Lists **acceptance checks** taken from PRODUCT.md rules, with the expected values from the requirement, not from what code returns. Say the check is written first and must fail before the code.
 - Names files it may touch and what is out of scope for it, so parallel tasks don't collide.
 - Uses PRODUCT.md as the source of truth: quote the rule it implements.
+- For a UI task: names the DESIGN.md screens and the `design/` frames it builds, lists the states it covers, and carries the visual acceptance checks from the `ui-designer` skill's `references/verify.md` (Playwright screenshots of every state against the frames, keyboard and focus check, user approval of the screenshots). Plan the Playwright setup as part of the first UI task and ask before adding the dependency.
 
-Order: spike risky unknowns, skeleton, core rules (each testable alone), integrations, interface, polish. Every PRODUCT.md rule and v1 item must be covered by at least one task.
+Order: spike risky unknowns, skeleton, core rules (each testable alone), integrations, interface, polish. For a UI, the design (ui-designer) comes before the first UI task. Every PRODUCT.md rule and v1 item must be covered by at least one task.
 
 ## Handing off
 

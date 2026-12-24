@@ -15,6 +15,9 @@ Quote the rule(s) from PRODUCT.md this task implements, and link the ARCHITECTUR
 - Files you may touch: ...
 - Out of scope (belongs to another task): ...
 
+## Design (UI tasks only)
+DESIGN.md screens and `design/` frames this task builds; the states it covers; widths. Visual checks and approval: see the ui-designer skill's `references/verify.md`.
+
 ## Interface
 What this task takes in from earlier tasks and what it hands to later ones (function signatures, file formats, endpoints).
 
