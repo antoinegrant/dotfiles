@@ -65,12 +65,12 @@ diff:
     git diff HEAD
     chezmoi diff
 
-# Stage all repo changes and commit: `dot commit "msg"`, or no msg for $EDITOR
+# Stage all repo changes and commit: `dot commit "msg"` (-m optional), or no msg for $EDITOR
 [positional-arguments]
 commit *message:
     git add -A
     git status --short
-    if [ $# -gt 0 ]; then git commit -m "$*"; else git commit; fi
+    if [ "${1-}" = -m ]; then shift; fi; if [ $# -gt 0 ]; then git commit -m "$*"; else git commit; fi
 
 # Push committed changes to GitHub
 push:
