@@ -16,6 +16,10 @@
   Then add the public key to `private_dot_ssh/allowed_signers.tmpl` and `dot_gitconfig.tmpl` (signingkey, per host).
 - [ ] Privacy & Security permissions:
   - [ ] Screen Recording: whatever asks first
+  - [ ] Logi Options+: allow its background agent, not only the app in `/Applications`. macOS names both "Logi Options+", and the app keeps asking for
+    permission until the agent has it. System & App Protection Override (macOS 27.3; "Device Control and Data Access" in 27.0–27.2, "Accessibility" before) →
+    **+** → Choose App… → Cmd+Shift+G → `/Library/Application Support/Logitech.localized/LogiOptionsPlus/logioptionsplus_agent.app`.
+    Approve every item, then quit and reopen Logi Options+. Only an MDM server could grant this for you.
 - [ ] Time Machine: connect a disk and choose it in System Settings → General → Time Machine. Git doesn't cover everything:
   `~/.config/agents/corrections.md`, Claude Code's memories and Pi's sessions exist only on the Mac. (Still to do on the Mac mini, noted 2026-12-21.)
 - [ ] Log out and back in once, so the keyboard and trackpad settings apply.
